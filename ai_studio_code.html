@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How the Web Works — Interactive Course</title>
+  <style>
+    :root {
+      --bg: #fdfbf7;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --stage-dot: #d6dde8;
+      --text: #182032;
+      --text-muted: #5c667d;
+      --border: #e5e9f2;
+      --sidebar-active: #e8f2ff;
+      --sidebar-active-text: #1d4ed8;
+      --story-bg: #fff3da;
+      --story-border: #fcd99b;
+      --note-bg: #fef7d6;
+      --note-text: #7c5c10;
+      --purple: #7c5dfa;
+      --purple-hover: #6746eb;
+      --green: #10b981;
+      --try-bg: #ccf5df;
+      --try-border: #8be2b4;
+      --quiz-bg: #efe7ff;
+      --quiz-border: #d0bdfc;
+      --code-bg: #232938;
+      --code-bar: #1b202d;
+      --code-text: #e2e8f0;
+      --code-hl-bg: rgba(250, 204, 21, 0.2);
+      --code-hl-border: #facc15;
+      --shadow: 0 10px 28px -8px rgba(24, 32, 50, 0.08);
+      --radius: 20px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #111522;
+      --surface: #1a2033;
+      --surface-soft: #222a42;
+      --stage-dot: #2e3856;
+      --text: #f1f5f9;
+      --text-muted: #9aa5c0;
+      --border: #2c3552;
+      --sidebar-active: rgba(96, 165, 250, 0.18);
+      --sidebar-active-text: #93c5fd;
+      --story-bg: rgba(245, 158, 11, 0.14);
+      --story-border: rgba(251, 191, 36, 0.35);
+      --note-bg: rgba(250, 204, 21, 0.14);
+      --note-text: #fde68a;
+      --try-bg: rgba(16, 185, 129, 0.16);
+      --try-border: rgba(52, 211, 153, 0.38);
+      --quiz-bg: rgba(139, 92, 246, 0.18);
+      --quiz-border: rgba(167, 139, 250, 0.38);
+      --code-bg: #121723;
+      --code-bar: #0c1018;
+      --shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.55;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button, input, select { font-family: inherit; }
+
+    /* Layout Shell */
+    .app-layout {
+      display: flex;
+      min-height: 100vh;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px;
+      gap: 28px;
+      align-items: flex-start;
+    }
+
+    /* Sidebar Card */
+    .sidebar {
+      width: 280px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 18px 16px 14px;
+      position: sticky;
+      top: 20px;
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 40px);
+      z-index: 40;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      line-height: 1.15;
+    }
+
+    /* Pill Theme Toggle */
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .theme-opt {
+      width: 26px;
+      height: 24px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      transition: background-color 0.2s ease;
+    }
+    html[data-theme="light"] .theme-opt.sun { background: #ffffff; box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
+    html[data-theme="dark"] .theme-opt.moon { background: #2c3552; box-shadow: 0 1px 4px rgba(0,0,0,0.3); }
+
+    /* Progress Block */
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+    .progress-track {
+      height: 9px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #34d399, #10b981);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* Lesson List */
+    .lesson-list {
+      list-style: none;
+      margin: 0;
+      padding: 0 2px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .lesson-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      border-radius: 11px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.15s ease;
+    }
+    .lesson-btn:hover { background: var(--surface-soft); }
+    .lesson-btn.active {
+      background: var(--sidebar-active);
+      color: var(--sidebar-active-text);
+      font-weight: 700;
+    }
+    .lesson-btn.locked { opacity: 0.62; }
+    .lesson-label { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lesson-status { flex-shrink: 0; display: grid; place-items: center; }
+
+    /* Sidebar Mascot Footer Dock */
+    .sidebar-dock {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      gap: 6px;
+    }
+    .dock-item {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s ease;
+    }
+    .dock-item:hover { transform: translateY(-3px); }
+
+    /* Main Content Area */
+    .main-area {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mobile-topbar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .lesson-heading {
+      margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* Orange Short Story Banner */
+    .story-banner {
+      background: var(--story-bg);
+      border: 1px solid var(--story-border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: 0.96rem;
+    }
+
+    /* White Dotted Animation Stage Card */
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .stage-canvas {
+      position: relative;
+      background-color: var(--surface);
+      background-image: radial-gradient(var(--stage-dot) 1.5px, transparent 1.5px);
+      background-size: 18px 18px;
+      min-height: 315px;
+      padding: 18px 20px 10px;
+      overflow: hidden;
+    }
+
+    .stage-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 295px;
+      overflow: visible;
+    }
+
+    .click-open-btn {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(24, 32, 50, 0.12);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      z-index: 6;
+    }
+    .click-open-btn:hover {
+      transform: translate(-50%, -52%) scale(1.04);
+      border-color: var(--purple);
+    }
+
+    .key-note-strip {
+      background: var(--note-bg);
+      color: var(--note-text);
+      padding: 9px 18px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .controls-row {
+      padding: 14px 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface);
+    }
+
+    .ctrl-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 8px 15px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .ctrl-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: #cbd5e1;
+    }
+    .ctrl-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .ctrl-btn.play-btn {
+      background: linear-gradient(135deg, #8b5cf6, #6d4aff);
+      border-color: #6d4aff;
+      color: #ffffff;
+      padding: 8px 20px;
+      box-shadow: 0 5px 14px rgba(124, 93, 250, 0.32);
+    }
+    .ctrl-btn.play-btn:hover { background: linear-gradient(135deg, #7c3aed, #5b3df0); }
+
+    /* Bottom Two-Column Section */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    /* Dark Code Window (Always LTR) */
+    .code-window {
+      direction: ltr;
+      text-align: left;
+      background: var(--code-bg);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      flex-direction: column;
+    }
+    .code-titlebar {
+      background: var(--code-bar);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mac-dots { display: flex; gap: 7px; }
+    .mac-dot { width: 11px; height: 11px; border-radius: 999px; }
+    .code-caption {
+      font-size: 0.76rem;
+      color: #94a3b8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .code-body {
+      padding: 12px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.87rem;
+      line-height: 1.65;
+      color: var(--code-text);
+      overflow-x: auto;
+      flex: 1;
+    }
+    .code-line {
+      display: flex;
+      padding: 2px 14px;
+      cursor: pointer;
+      white-space: pre;
+      transition: background-color 0.2s ease;
+    }
+    .code-line:hover { background: rgba(255,255,255,0.04); }
+    .code-line.active {
+      background: var(--code-hl-bg);
+      border-left: 3px solid var(--code-hl-border);
+      padding-left: 11px;
+      color: #fef9c3;
+    }
+    .code-ln {
+      width: 28px;
+      flex-shrink: 0;
+      color: #64748b;
+      user-select: none;
+    }
+    .code-explain {
+      background: rgba(255,255,255,0.04);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 9px 14px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    /* Action Cards (Try It Yourself + Quiz Time) */
+    .action-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .action-card {
+      border-radius: 18px;
+      padding: 18px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: var(--shadow);
+      min-height: 146px;
+    }
+    .action-card:hover { transform: translateY(-3px); }
+
+    .action-card.try-card {
+      background: var(--try-bg);
+      border: 1.5px solid var(--try-border);
+      color: var(--text);
+    }
+    .action-card.quiz-card {
+      background: var(--quiz-bg);
+      border: 1.5px solid var(--quiz-border);
+      color: var(--text);
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+    .action-card h3 {
+      margin: 6px 0 4px;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+    .action-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Expandable Workspace Panel (for Try It & Quiz) */
+    .workspace-panel {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: none;
+      animation: panelPop 0.22s ease;
+    }
+    .workspace-panel.open { display: block; }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .panel-header h2 { margin: 0; font-size: 1.2rem; font-weight: 800; }
+
+    .try-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 16px;
+    }
+    .sub-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+    }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    pre.ltr-pre {
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 13px;
+      border-radius: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      overflow-x: auto;
+      margin: 8px 0;
+      line-height: 1.5;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.8rem;
+    }
+    .st-200 { background: #dcfce7; color: #166534; }
+    .st-302 { background: #dbeafe; color: #1e40af; }
+    .st-403 { background: #fef3c7; color: #92400e; }
+    .st-404 { background: #fee2e2; color: #991b1b; }
+    .st-500 { background: #fee2e2; color: #991b1b; }
+
+    /* Quiz Options */
+    .quiz-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin: 14px 0;
+    }
+    .quiz-opt {
+      text-align: left;
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .quiz-opt:hover { border-color: var(--purple); }
+    .quiz-opt.correct { background: var(--try-bg); border-color: var(--green); }
+    .quiz-opt.wrong { background: #ffe4e6; border-color: #f43f5e; }
+    html[data-theme="dark"] .quiz-opt.wrong { background: rgba(244,63,94,0.2); }
+
+    .feedback-box {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    .feedback-box.ok { background: var(--try-bg); border: 1px solid var(--try-border); }
+    .feedback-box.warn { background: var(--story-bg); border: 1px solid var(--story-border); }
+
+    /* Envelope Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      animation: panelPop 0.2s ease;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 10px 0;
+    }
+    .mini-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 35;
+    }
+
+    /* Keyframe Animations for Inline SVG Characters */
+    @keyframes blinkEye {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.1); }
+    }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes wingBeat {
+      0%, 100% { transform: rotate(0deg) translateY(0px); }
+      50% { transform: rotate(-10deg) translateY(-3px); }
+    }
+    @keyframes dashMove {
+      to { stroke-dashoffset: -26; }
+    }
+    @keyframes ninjaPeek {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes panelPop {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .svg-eye { transform-box: fill-box; transform-origin: center; animation: blinkEye 3.6s infinite; }
+    .svg-float { animation: floatSoft 2.8s ease-in-out infinite; }
+    .svg-wing { transform-box: fill-box; transform-origin: right center; animation: wingBeat 0.45s ease-in-out infinite; }
+    .svg-dash { animation: dashMove 1.2s linear infinite; }
+    .svg-ninja-peek { animation: ninjaPeek 2.4s ease-in-out infinite; }
+
+    @media (max-width: 1020px) {
+      .bottom-grid { grid-template-columns: 1fr; }
+      .try-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px) {
+      .app-layout { padding: 14px; gap: 0; }
+      .sidebar {
+        position: fixed;
+        left: 12px;
+        top: 12px;
+        bottom: 12px;
+        max-height: none;
+        transform: translateX(-115%);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-backdrop.open { display: block; }
+      .mobile-topbar { display: flex; }
+      .action-pair { grid-template-columns: 1fr; }
+      .click-open-btn { top: 57%; font-size: 0.76rem; padding: 4px 9px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="app-layout">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
+      <div class="sidebar-head">
+        <div class="brand-wrap">
+          <!-- Cute Inline SVG Globe Logo -->
+          <svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true">
+            <circle cx="22" cy="22" r="19" fill="#93c5fd" stroke="#1e293b" stroke-width="2.2"/>
+            <path d="M12 15 Q18 10 24 16 Q29 19 25 27 Q18 29 12 22 Z" fill="#86efac" stroke="#1e293b" stroke-width="1.4"/>
+            <path d="M29 11 Q35 14 34 22 Q30 23 28 18 Z" fill="#86efac" stroke="#1e293b" stroke-width="1.4"/>
+            <circle class="svg-eye" cx="18" cy="21" r="1.7" fill="#1e293b"/>
+            <circle class="svg-eye" cx="26" cy="21" r="1.7" fill="#1e293b"/>
+            <path d="M19.5 25 Q22 27.5 24.5 25" fill="none" stroke="#1e293b" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <div class="brand-title">How the<br>Web Works</div>
+        </div>
+
+        <button class="theme-switch" id="themeBtn" aria-label="Toggle light and dark theme" title="Toggle light/dark mode">
+          <span class="theme-opt sun">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4.5" fill="#fbbf24"/>
+              <path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>
+            </svg>
+          </span>
+          <span class="theme-opt moon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#94a3b8">
+              <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <div class="progress-meta">
+        <span id="lessonCountText">Lesson 1 of 13</span>
+        <span id="progressRatio">0/13</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <ul class="lesson-list" id="lessonList"></ul>
+
+      <!-- 4 Cute Character Mascots Dock (SVG Only) -->
+      <div class="sidebar-dock" aria-hidden="true">
+        <!-- Apache Feather Waiter -->
+        <div class="dock-item" title="Apache">
+          <svg width="32" height="32" viewBox="0 0 40 40">
+            <path d="M22 4 C30 9 30 23 20 33 C14 27 14 14 22 4 Z" fill="url(#featherGrad)" stroke="#1e293b" stroke-width="1.8"/>
+            <defs>
+              <linearGradient id="featherGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fb7185"/>
+                <stop offset="50%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#a855f7"/>
+              </linearGradient>
+            </defs>
+            <circle class="svg-eye" cx="19" cy="18" r="1.4" fill="#1e293b"/>
+            <circle class="svg-eye" cx="24" cy="18" r="1.4" fill="#1e293b"/>
+            <path d="M20 21 Q21.5 23 23 21" fill="none" stroke="#1e293b" stroke-width="1.4" stroke-linecap="round"/>
+            <line x1="20" y1="33" x2="18" y2="38" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <!-- Nginx Green Robot -->
+        <div class="dock-item" title="Nginx">
+          <svg width="32" height="32" viewBox="0 0 40 40">
+            <rect x="6" y="7" width="28" height="27" rx="7" fill="#4ade80" stroke="#1e293b" stroke-width="2"/>
+            <circle class="svg-eye" cx="15" cy="19" r="2.1" fill="#1e293b"/>
+            <circle class="svg-eye" cx="25" cy="19" r="2.1" fill="#1e293b"/>
+            <circle cx="12" cy="23" r="1.8" fill="#fca5a5"/>
+            <circle cx="28" cy="23" r="1.8" fill="#fca5a5"/>
+            <path d="M17 24 Q20 27 23 24" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <!-- PHP Blue Elephant -->
+        <div class="dock-item" title="PHP">
+          <svg width="34" height="34" viewBox="0 0 44 40">
+            <ellipse cx="11" cy="20" rx="6" ry="8" fill="#93c5fd" stroke="#1e293b" stroke-width="1.8"/>
+            <ellipse cx="33" cy="20" rx="6" ry="8" fill="#93c5fd" stroke="#1e293b" stroke-width="1.8"/>
+            <circle cx="22" cy="20" r="11" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.8"/>
+            <path d="M22 23 Q22 33 27 32" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M22 23 Q22 33 27 32" fill="none" stroke="#bfdbfe" stroke-width="1.6" stroke-linecap="round"/>
+            <circle class="svg-eye" cx="18" cy="18" r="1.7" fill="#1e293b"/>
+            <circle class="svg-eye" cx="26" cy="18" r="1.7" fill="#1e293b"/>
+          </svg>
+        </div>
+        <!-- MySQL Filing Cabinet -->
+        <div class="dock-item" title="MySQL">
+          <svg width="32" height="32" viewBox="0 0 40 40">
+            <rect x="8" y="6" width="24" height="29" rx="4" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.9"/>
+            <rect x="11" y="10" width="18" height="10" rx="2" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.4"/>
+            <rect x="11" y="22" width="18" height="10" rx="2" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.4"/>
+            <circle class="svg-eye" cx="16" cy="14" r="1.4" fill="#1e293b"/>
+            <circle class="svg-eye" cx="24" cy="14" r="1.4" fill="#1e293b"/>
+            <path d="M18 17 Q20 19 22 17" fill="none" stroke="#1e293b" stroke-width="1.3" stroke-linecap="round"/>
+            <line x1="17" y1="27" x2="23" y2="27" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-area">
+      <div class="mobile-topbar">
+        <button class="ctrl-btn" id="menuBtn">☰ Lessons</button>
+        <span style="font-size:0.86rem; font-weight:700; color:var(--text-muted);" id="mobileCrumb">Lesson 1 of 13</span>
+      </div>
+
+      <div id="lessonMount"></div>
+    </main>
+  </div>
+
+  <!-- Interactive Clickable Envelope Modal -->
+  <div class="modal-backdrop" id="envModal" role="dialog" aria-modal="true" aria-labelledby="envModalTitle">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+        <h2 id="envModalTitle" style="margin:0; font-size:1.2rem;">Inside the HTTP Envelope</h2>
+        <button class="ctrl-btn" id="closeEnvBtn">✕ Close</button>
+      </div>
+      <div id="envModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // Safe Text Helper (Never execute user input!)
+    // =========================================================
+    function escapeText(v) {
+      return String(v)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // =========================================================
+    // Mini SVG Icons for Sidebar (No Emojis as Characters!)
+    // =========================================================
+    function sidebarIcon(id) {
+      const icons = {
+        1: `<svg width="18" height="18" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" fill="#93c5fd" stroke="#1e293b" stroke-width="1.8"/><path d="M1 18h22l-2 2H3z" fill="#64748b"/></svg>`,
+        2: `<svg width="18" height="18" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="#fbbf24" stroke="#1e293b" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#1e293b" stroke-width="1.8"/></svg>`,
+        3: `<svg width="18" height="18" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.8"/><line x1="9" y1="8" x2="15" y2="8" stroke="#334155" stroke-width="1.8"/><line x1="9" y1="12" x2="15" y2="12" stroke="#334155" stroke-width="1.8"/></svg>`,
+        4: `<svg width="18" height="18" viewBox="0 0 24 24"><path d="M16 3C19 7 18 15 10 21C7 17 8 9 16 3Z" fill="#fb7185" stroke="#1e293b" stroke-width="1.6"/></svg>`,
+        5: `<svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="#93c5fd" stroke="#1e293b" stroke-width="1.7"/><circle cx="6" cy="12" r="3" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.4"/><circle cx="18" cy="12" r="3" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.4"/></svg>`,
+        6: `<svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#bae6fd" stroke="#1e293b" stroke-width="1.7"/><path d="M3 12h18M12 3a12 12 0 0 1 0 18M12 3a12 12 0 0 0 0 18" fill="none" stroke="#0284c7" stroke-width="1.3"/></svg>`,
+        7: `<svg width="18" height="18" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.6"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.6"/></svg>`,
+        8: `<svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="#fcd34d" stroke="#92400e" stroke-width="1.6"/><circle cx="9" cy="10" r="1.4" fill="#78350f"/><circle cx="14" cy="14" r="1.5" fill="#78350f"/><circle cx="15" cy="9" r="1.1" fill="#78350f"/></svg>`,
+        9: `<svg width="18" height="18" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4" fill="#fbbf24" stroke="#1e293b" stroke-width="1.7"/><path d="M12 12h9v3h-3v-3" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+        10: `<svg width="18" height="18" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1.5" fill="#b45309" stroke="#1e293b" stroke-width="1.7"/><circle cx="15" cy="12" r="1.3" fill="#fde68a"/></svg>`,
+        11: `<svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="#1e293b"/><rect x="7" y="9" width="10" height="4" rx="2" fill="#fde68a"/><rect x="6" y="7" width="12" height="2.2" fill="#f43f5e"/></svg>`,
+        12: `<svg width="18" height="18" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2" fill="#fef3c7" stroke="#1e293b" stroke-width="1.7"/><path d="M4 7l8 6 8-6" fill="none" stroke="#1e293b" stroke-width="1.6"/></svg>`,
+        13: `<svg width="18" height="18" viewBox="0 0 24 24"><path d="M6 4h12v5a6 6 0 0 1-12 0V4z" fill="#fbbf24" stroke="#1e293b" stroke-width="1.7"/><path d="M12 15v5M8 20h8" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/></svg>`
+      };
+      return icons[id] || "";
+    }
+
+    const LESSONS_META = [
+      { id: 1, title: "Client & Server", ready: true },
+      { id: 2, title: "HTTP vs HTTPS", ready: false },
+      { id: 3, title: "Server vs Web Server", ready: false },
+      { id: 4, title: "Apache vs Nginx", ready: false },
+      { id: 5, title: "PHP Execution", ready: false },
+      { id: 6, title: "Superglobals", ready: false },
+      { id: 7, title: "PHP & MySQL", ready: false },
+      { id: 8, title: "Cookies & Sessions", ready: false },
+      { id: 9, title: "Passwords", ready: false },
+      { id: 10, title: "SQL Injection", ready: false },
+      { id: 11, title: "XSS", ready: false },
+      { id: 12, title: "CSRF", ready: false },
+      { id: 13, title: "Final Review", ready: false }
+    ];
+
+    const state = {
+      currentLesson: 1,
+      completed: (() => {
+        try { return JSON.parse(localStorage.getItem("hww_completed") || "[]"); }
+        catch { return []; }
+      })(),
+      theme: "light",
+      animStep: 0,
+      isPlaying: false,
+      speed: 1,
+      timer: null,
+      activePanel: null // "try" | "quiz" | null
+    };
+
+    function saveCompleted() {
+      try { localStorage.setItem("hww_completed", JSON.stringify(state.completed)); } catch {}
+    }
+
+    function markCompleted(id) {
+      if (!state.completed.includes(id)) {
+        state.completed.push(id);
+        saveCompleted();
+        renderSidebar();
+      }
+    }
+
+    // =========================================================
+    // Lesson 1 Data (Full Quality)
+    // =========================================================
+    const LESSON_1_STEPS = [
+      {
+        codeLine: 0,
+        bubble: "GET /pizza HTTP/1.1",
+        bubbleSide: "laptop",
+        laptopMood: "happy",
+        serverMood: "idle",
+        showPizza: false,
+        showDnsGlow: false,
+        envMode: "req",
+        t: 0.08,
+        arc: "top",
+        note: "Step 1: The Browser (Client) wants /pizza and packs an HTTP GET request into a winged envelope."
+      },
+      {
+        codeLine: 1,
+        bubble: "DNS: pizza.dev -> 93.184.216.34",
+        bubbleSide: "dns",
+        laptopMood: "happy",
+        serverMood: "idle",
+        showPizza: false,
+        showDnsGlow: true,
+        envMode: "req",
+        t: 0.36,
+        arc: "top",
+        note: "Step 2: Quick DNS Lookup! DNS turns the name 'pizza.dev' into the server's IP address."
+      },
+      {
+        codeLine: 2,
+        bubble: "Accept: text/html (Flying over HTTP!)",
+        bubbleSide: "env",
+        laptopMood: "happy",
+        serverMood: "surprised",
+        showPizza: false,
+        showDnsGlow: false,
+        envMode: "req",
+        t: 0.78,
+        arc: "top",
+        note: "Step 3: The HTTP Request envelope flies along the blue dashed path with headers to the Server."
+      },
+      {
+        codeLine: 4,
+        bubble: "200 OK! Baking fresh HTML!",
+        bubbleSide: "server",
+        laptopMood: "happy",
+        serverMood: "happy",
+        showPizza: true,
+        showDnsGlow: false,
+        envMode: "res",
+        t: 0.14,
+        arc: "bottom",
+        note: "Step 4: The Server reads /pizza, prepares the page, and replies with status code 200 OK."
+      },
+      {
+        codeLine: 6,
+        bubble: "200 OK — Delivered!",
+        bubbleSide: "laptop",
+        laptopMood: "excited",
+        serverMood: "happy",
+        showPizza: true,
+        showDnsGlow: false,
+        envMode: "res",
+        t: 0.90,
+        arc: "bottom",
+        note: "Step 5: The HTTP Response flies back on the green path. The Browser renders the HTML page!"
+      }
+    ];
+
+    const LESSON_1_CODE = [
+      { text: "GET /pizza?size=large HTTP/1.1", note: "Request line: Method (GET), Path (/pizza), Query (?size=large), and HTTP version." },
+      { text: "Host: pizza.dev", note: "Host header: Tells the server which domain name was requested (resolved via DNS)." },
+      { text: "Accept: text/html", note: "Header: Tells the server the browser expects an HTML webpage in return." },
+      { text: "", note: "Blank line separates headers from the body (GET requests normally have an empty body)." },
+      { text: "HTTP/1.1 200 OK", note: "Status line: 200 OK means success! Other codes: 302 Redirect, 403 Forbidden, 404 Missing, 500 Error." },
+      { text: "Content-Type: text/html; charset=UTF-8", note: "Response header: Tells the browser how to decode the response body." },
+      { text: "<h1>Fresh Margherita Pizza!</h1>", note: "Response body: The HTML content the browser turns into a visible webpage." }
+    ];
+
+    // =========================================================
+    // Sidebar Renderer
+    // =========================================================
+    function renderSidebar() {
+      const list = document.getElementById("lessonList");
+      list.innerHTML = "";
+
+      LESSONS_META.forEach((m) => {
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.className = "lesson-btn";
+        if (m.id === state.currentLesson) btn.classList.add("active");
+        if (!m.ready) btn.classList.add("locked");
+
+        const iconWrap = document.createElement("span");
+        iconWrap.style.display = "grid";
+        iconWrap.style.placeItems = "center";
+        iconWrap.innerHTML = sidebarIcon(m.id);
+
+        const label = document.createElement("span");
+        label.className = "lesson-label";
+        label.textContent = `${m.id}. ${m.title}`;
+
+        const status = document.createElement("span");
+        status.className = "lesson-status";
+        if (state.completed.includes(m.id)) {
+          status.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#22c55e"/><path d="M8 12.5l2.7 2.7L16.5 9.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+        } else if (m.id === state.currentLesson) {
+          status.innerHTML = `<svg width="14" height="14" viewBox="0 0 20 20"><path d="M6 4l10 6-10 6z" fill="#3b82f6"/></svg>`;
+        }
+
+        btn.appendChild(iconWrap);
+        btn.appendChild(label);
+        btn.appendChild(status);
+
+        btn.addEventListener("click", () => {
+          stopAnim();
+          state.currentLesson = m.id;
+          state.activePanel = null;
+          renderSidebar();
+          renderMain();
+          closeMobileSidebar();
+        });
+
+        li.appendChild(btn);
+        list.appendChild(li);
+      });
+
+      document.getElementById("lessonCountText").textContent = `Lesson ${state.currentLesson} of ${LESSONS_META.length}`;
+      document.getElementById("mobileCrumb").textContent = `Lesson ${state.currentLesson} of ${LESSONS_META.length}`;
+      document.getElementById("progressRatio").textContent = `${state.completed.length}/${LESSONS_META.length}`;
+      document.getElementById("progressFill").style.width = `${Math.round((state.completed.length / LESSONS_META.length) * 100)}%`;
+    }
+
+    // =========================================================
+    // Main Lesson Renderer
+    // =========================================================
+    function renderMain() {
+      const mount = document.getElementById("lessonMount");
+      const meta = LESSONS_META.find((m) => m.id === state.currentLesson);
+
+      if (!meta.ready) {
+        mount.innerHTML = `
+          <h1 class="lesson-heading">${meta.id}. ${escapeText(meta.title)}</h1>
+          <div class="stage-card" style="padding:28px;">
+            <p style="margin-top:0; font-weight:700; color:var(--text-muted);">
+              Lesson ${meta.id} (${escapeText(meta.title)}) will be added next once you approve Lesson 1 and the design system!
+            </p>
+            <button class="ctrl-btn play-btn" id="backL1Btn">← Return to Lesson 1</button>
+          </div>
+        `;
+        document.getElementById("backL1Btn").addEventListener("click", () => {
+          state.currentLesson = 1;
+          renderSidebar();
+          renderMain();
+        });
+        return;
+      }
+
+      mount.innerHTML = `
+        <h1 class="lesson-heading">1. Client and Server</h1>
+
+        <div class="story-banner">
+          <!-- Cute Inline SVG Pizza Icon -->
+          <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" style="flex-shrink:0;">
+            <path d="M5 7 Q16 3 27 7 L16 28 Z" fill="#fde047" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M4 7 Q16 2 28 7" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="15" cy="13" r="2.2" fill="#ef4444"/>
+            <circle cx="19" cy="16" r="2" fill="#ef4444"/>
+            <circle cx="13" cy="19" r="1.8" fill="#ef4444"/>
+          </svg>
+          <div>
+            <strong>Short Story:</strong> Like ordering a pizza by mail! Your <strong>Browser (Client)</strong> sends an order envelope to the <strong>Server</strong> (using <strong>DNS</strong> to look up its address), and the Server sends back the hot webpage.
+          </div>
+        </div>
+
+        <!-- Animation Stage Card -->
+        <section class="stage-card">
+          <div class="stage-canvas">
+            <svg class="stage-svg" id="l1Svg" viewBox="0 0 760 280" aria-label="Client and Server HTTP animation">
+              <defs>
+                <marker id="arrowBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M0 1 L10 5 L0 9 z" fill="#60a5fa"/>
+                </marker>
+                <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M0 1 L10 5 L0 9 z" fill="#4ade80"/>
+                </marker>
+              </defs>
+
+              <!-- Curved Dashed Request & Response Paths -->
+              <path id="reqPath" class="svg-dash" d="M 215 110 Q 380 42 545 118" fill="none" stroke="#60a5fa" stroke-width="3.2" stroke-dasharray="8 7" marker-end="url(#arrowBlue)"/>
+              <path id="resPath" class="svg-dash" d="M 545 178 Q 380 226 225 186" fill="none" stroke="#4ade80" stroke-width="3.2" stroke-dasharray="8 7" marker-end="url(#arrowGreen)"/>
+
+              <!-- DNS Signpost (Upper Middle) -->
+              <g id="dnsSign" transform="translate(335, 16)">
+                <line x1="45" y1="30" x2="45" y2="54" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>
+                <rect id="dnsBoard" x="0" y="6" width="90" height="26" rx="7" fill="#fef3c7" stroke="#1e293b" stroke-width="2"/>
+                <text x="45" y="18" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e293b">DNS Lookup</text>
+                <text x="45" y="28" text-anchor="middle" font-size="8.2" font-weight="700" fill="#475569">93.184.216.34</text>
+              </g>
+
+              <!-- Status label on bottom response path -->
+              <text x="382" y="195" text-anchor="middle" font-size="14" font-weight="800" fill="#22c55e">200 OK</text>
+
+              <!-- LEFT CHARACTER: Cute Laptop (Browser / Client) -->
+              <g id="laptopChar" transform="translate(68, 92)">
+                <!-- Waving Left Arm -->
+                <path d="M18 68 Q2 52 8 36" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>
+                <circle cx="8" cy="35" r="5" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+                <!-- Waving Right Arm -->
+                <path d="M114 68 Q130 52 124 36" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>
+                <circle cx="124" cy="35" r="5" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+                <!-- Screen Frame -->
+                <rect x="20" y="12" width="92" height="66" rx="9" fill="#94a3b8" stroke="#1e293b" stroke-width="2.6" transform="rotate(-4 66 45)"/>
+                <rect x="27" y="19" width="78" height="50" rx="5" fill="#eff6ff" stroke="#1e293b" stroke-width="1.8" transform="rotate(-4 66 45)"/>
+                <!-- Kawaii Face on Screen -->
+                <circle class="svg-eye" cx="50" cy="40" r="4.5" fill="#1e293b"/>
+                <circle cx="48.5" cy="38.5" r="1.5" fill="#ffffff"/>
+                <circle class="svg-eye" cx="80" cy="38" r="4.5" fill="#1e293b"/>
+                <circle cx="78.5" cy="36.5" r="1.5" fill="#ffffff"/>
+                <circle cx="41" cy="47" r="4" fill="#fda4af" opacity="0.75"/>
+                <circle cx="89" cy="45" r="4" fill="#fda4af" opacity="0.75"/>
+                <path id="laptopMouth" d="M58 49 Q66 58 74 48" fill="#fb7185" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+                <!-- Keyboard Base -->
+                <path d="M16 82 L114 75 L136 96 L32 106 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M36 85 L104 80 L114 91 L44 96 Z" fill="#94a3b8" opacity="0.65"/>
+                <rect x="64" y="95" width="22" height="5" rx="2" fill="#64748b"/>
+                <text x="72" y="128" text-anchor="middle" font-size="14.5" font-weight="800" fill="currentColor">Browser (Client)</text>
+              </g>
+
+              <!-- RIGHT CHARACTER: Cute Server Tower + Pizza Tray -->
+              <g id="serverChar" transform="translate(556, 78)">
+                <!-- Steam lines above server -->
+                <path d="M58 10 Q54 3 59 -3" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+                <path d="M70 8 Q66 1 71 -5" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+                <path d="M82 10 Q78 3 83 -3" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+                <!-- Server Body -->
+                <rect x="34" y="16" width="66" height="102" rx="11" fill="#cbd5e1" stroke="#1e293b" stroke-width="2.6"/>
+                <rect x="41" y="23" width="52" height="88" rx="6" fill="#e2e8f0"/>
+                <!-- Drive bays & LEDs -->
+                <rect x="46" y="28" width="42" height="10" rx="3" fill="#94a3b8"/>
+                <circle cx="53" cy="33" r="2.2" fill="#22c55e"/>
+                <circle cx="60" cy="33" r="2.2" fill="#38bdf8"/>
+                <!-- Cute Face -->
+                <circle class="svg-eye" cx="55" cy="54" r="4" fill="#1e293b"/>
+                <circle cx="53.8" cy="52.8" r="1.3" fill="#ffffff"/>
+                <circle class="svg-eye" cx="79" cy="54" r="4" fill="#1e293b"/>
+                <circle cx="77.8" cy="52.8" r="1.3" fill="#ffffff"/>
+                <circle cx="48" cy="60" r="3.4" fill="#fda4af" opacity="0.8"/>
+                <circle cx="86" cy="60" r="3.4" fill="#fda4af" opacity="0.8"/>
+                <path id="serverMouth" d="M61 62 Q67 69 73 62" fill="#fb7185" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+                <!-- Cute Bowtie -->
+                <polygon points="58,74 67,78 58,82" fill="#334155" stroke="#1e293b" stroke-width="1.3"/>
+                <polygon points="76,74 67,78 76,82" fill="#334155" stroke="#1e293b" stroke-width="1.3"/>
+                <circle cx="67" cy="78" r="2.3" fill="#475569"/>
+                <!-- Lower vents -->
+                <line x1="48" y1="92" x2="86" y2="92" stroke="#64748b" stroke-width="2.4" stroke-linecap="round"/>
+                <line x1="48" y1="99" x2="86" y2="99" stroke="#64748b" stroke-width="2.4" stroke-linecap="round"/>
+                <!-- Right hand waving -->
+                <path d="M100 72 Q112 76 110 92" fill="none" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+                <circle cx="110" cy="94" r="4.5" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+                <!-- Left Arm + Pizza Serving Tray -->
+                <path d="M34 74 Q22 78 16 70" fill="none" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+                <g id="pizzaTray">
+                  <ellipse cx="4" cy="71" rx="28" ry="8" fill="#f1f5f9" stroke="#1e293b" stroke-width="2.2"/>
+                  <path d="M-12 69 L8 50 L20 68 Z" fill="#fde047" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M-12 69 Q-3 73 20 68" fill="none" stroke="#d97706" stroke-width="3.5" stroke-linecap="round"/>
+                  <circle cx="4" cy="61" r="2.5" fill="#ef4444"/>
+                  <circle cx="10" cy="65" r="2.2" fill="#ef4444"/>
+                </g>
+                <text x="67" y="142" text-anchor="middle" font-size="14.5" font-weight="800" fill="currentColor">Server</text>
+              </g>
+
+              <!-- Cute Bush + Peeking Ninja (Bottom Right) -->
+              <g class="svg-ninja-peek" transform="translate(465, 224)">
+                <!-- Ninja Head -->
+                <circle cx="52" cy="24" r="19" fill="#334155" stroke="#1e293b" stroke-width="2.2"/>
+                <rect x="33" y="15" width="38" height="10" rx="5" fill="#fde68a" stroke="#1e293b" stroke-width="1.5"/>
+                <circle class="svg-eye" cx="45" cy="20" r="2.2" fill="#1e293b"/>
+                <circle class="svg-eye" cx="59" cy="20" r="2.2" fill="#1e293b"/>
+                <path d="M33 13 Q52 10 71 13" fill="none" stroke="#ef4444" stroke-width="3"/>
+                <path d="M71 13 L81 9 L77 17 Z" fill="#ef4444"/>
+                <!-- Bush Leaves -->
+                <path d="M8 46 Q6 28 22 30 Q26 19 38 28 Q52 24 62 32 Q76 22 86 33 Q96 31 94 46 Z" fill="#4ade80" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+              </g>
+
+              <!-- WINGED ENVELOPE CHARACTER (Animated along curved dashed path!) -->
+              <g id="flyingEnvGroup" transform="translate(340, 74)" style="cursor:pointer;">
+                <!-- Little Wings -->
+                <g class="svg-wing">
+                  <path d="M-24 0 Q-40 -14 -36 2 Q-42 9 -24 10" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+                </g>
+                <g class="svg-wing">
+                  <path d="M24 0 Q40 -14 36 2 Q42 9 24 10" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+                </g>
+                <!-- Mailman Cap -->
+                <ellipse cx="0" cy="-16" rx="14" ry="7" fill="#3b82f6" stroke="#1e293b" stroke-width="2"/>
+                <path d="M-12 -12 L14 -12 L18 -9 L-10 -9 Z" fill="#1d4ed8" stroke="#1e293b" stroke-width="1.6"/>
+                <!-- Envelope Body -->
+                <rect id="envBodyRect" x="-24" y="-10" width="48" height="32" rx="6" fill="#fef3c7" stroke="#1e293b" stroke-width="2.2"/>
+                <path id="envFlapPath" d="M-24 -8 L0 8 L24 -8" fill="#fde68a" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                <!-- Cute Face -->
+                <circle class="svg-eye" cx="-9" cy="10" r="2.1" fill="#1e293b"/>
+                <circle class="svg-eye" cx="9" cy="10" r="2.1" fill="#1e293b"/>
+                <path d="M-4 13 Q0 17 4 13" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+
+              <!-- Dynamic Speech Bubble (positioned via JS) -->
+              <g id="speechGroup" transform="translate(360, 14)">
+                <rect id="speechBox" x="0" y="0" width="160" height="34" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+                <text id="speechText" x="80" y="21" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e293b">GET /pizza HTTP/1.1</text>
+              </g>
+            </svg>
+
+            <button class="click-open-btn" id="openEnvBtn">Click to open!</button>
+          </div>
+
+          <div class="key-note-strip" id="stageNote">
+            Step 1: The Browser (Client) wants /pizza and packs an HTTP GET request into a winged envelope.
+          </div>
+
+          <div class="controls-row">
+            <button class="ctrl-btn" id="prevBtn">← Previous</button>
+            <button class="ctrl-btn play-btn" id="playBtn">▶ Play</button>
+            <button class="ctrl-btn" id="nextBtn">Next →</button>
+            <button class="ctrl-btn" id="replayBtn">↻ Replay</button>
+            <button class="ctrl-btn" id="speedBtn" title="Change playback speed">1x</button>
+          </div>
+        </section>
+
+        <!-- Bottom Row: Dark Code Window + Try It & Quiz Cards -->
+        <div class="bottom-grid">
+          <div class="code-window" dir="ltr">
+            <div class="code-titlebar">
+              <div class="mac-dots">
+                <span class="mac-dot" style="background:#ef4444;"></span>
+                <span class="mac-dot" style="background:#f59e0b;"></span>
+                <span class="mac-dot" style="background:#22c55e;"></span>
+              </div>
+              <span class="code-caption">http-exchange.txt</span>
+            </div>
+            <div class="code-body" id="codeBody"></div>
+            <div class="code-explain" id="codeExplain"></div>
+          </div>
+
+          <div class="action-pair">
+            <button class="action-card try-card" id="tryCardBtn">
+              <div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="4" fill="#1e293b"/>
+                    <path d="M7 9l4 3-4 3" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="12.5" y1="15" x2="17" y2="15" stroke="#34d399" stroke-width="2.2" stroke-linecap="round"/>
+                  </svg>
+                  <h3 style="margin:0;">Try It Yourself</h3>
+                </div>
+                <p style="margin-top:8px;">Write &amp; send your request!</p>
+              </div>
+              <span style="font-size:0.82rem; font-weight:800; color:#047857;">Open Request Lab →</span>
+            </button>
+
+            <button class="action-card quiz-card" id="quizCardBtn">
+              <svg width="32" height="32" viewBox="0 0 28 28" aria-hidden="true">
+                <path d="M14 3l2.2 6.2L22 11.4l-5.8 2.2L14 20l-2.2-6.4L6 11.4l5.8-2.2z" fill="#7c3aed"/>
+                <circle cx="22" cy="6" r="2" fill="#a78bfa"/>
+              </svg>
+              <h3 style="margin:0;">Quiz Time</h3>
+              <p>Test your knowledge!</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Expandable Try It / Quiz Panel -->
+        <section class="workspace-panel" id="workspacePanel"></section>
+      `;
+
+      wireLesson1();
+    }
+
+    // =========================================================
+    // Lesson 1 Animation, Code Sync, Envelope, Try It & Quiz
+    // =========================================================
+    function wireLesson1() {
+      const reqPath = document.getElementById("reqPath");
+      const resPath = document.getElementById("resPath");
+      const envGroup = document.getElementById("flyingEnvGroup");
+      const envBody = document.getElementById("envBodyRect");
+      const envFlap = document.getElementById("envFlapPath");
+      const speechGroup = document.getElementById("speechGroup");
+      const speechBox = document.getElementById("speechBox");
+      const speechText = document.getElementById("speechText");
+      const dnsBoard = document.getElementById("dnsBoard");
+      const pizzaTray = document.getElementById("pizzaTray");
+      const stageNote = document.getElementById("stageNote");
+      const playBtn = document.getElementById("playBtn");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const replayBtn = document.getElementById("replayBtn");
+      const speedBtn = document.getElementById("speedBtn");
+
+      function renderCode(activeLineIdx) {
+        const body = document.getElementById("codeBody");
+        const exp = document.getElementById("codeExplain");
+        body.innerHTML = "";
+        LESSON_1_CODE.forEach((line, i) => {
+          const row = document.createElement("div");
+          row.className = "code-line" + (i === activeLineIdx ? " active" : "");
+          const ln = document.createElement("span");
+          ln.className = "code-ln";
+          ln.textContent = String(i + 1);
+          const txt = document.createElement("span");
+          txt.textContent = line.text || " ";
+          row.appendChild(ln);
+          row.appendChild(txt);
+          row.addEventListener("click", () => {
+            stopAnim();
+            // Jump to matching step if available
+            const matchIdx = LESSON_1_STEPS.findIndex((s) => s.codeLine === i);
+            if (matchIdx !== -1) {
+              state.animStep = matchIdx;
+              applyStep(state.animStep);
+            } else {
+              renderCode(i);
+            }
+          });
+          body.appendChild(row);
+        });
+        exp.textContent = `Line ${activeLineIdx + 1}: ${LESSON_1_CODE[activeLineIdx].note}`;
+      }
+
+      function applyStep(idx) {
+        const s = LESSON_1_STEPS[idx];
+        const pathEl = s.arc === "top" ? reqPath : resPath;
+        const len = pathEl.getTotalLength();
+        const pt = pathEl.getPointAtLength(len * s.t);
+
+        envGroup.setAttribute("transform", `translate(${pt.x.toFixed(1)}, ${(pt.y - 6).toFixed(1)})`);
+
+        // Color envelope: warm cream for Request, mint green for Response
+        if (s.envMode === "res") {
+          envBody.setAttribute("fill", "#d1fae5");
+          envFlap.setAttribute("fill", "#6ee7b7");
+        } else {
+          envBody.setAttribute("fill", "#fef3c7");
+          envFlap.setAttribute("fill", "#fde68a");
+        }
+
+        // DNS highlight & Pizza visibility
+        dnsBoard.setAttribute("fill", s.showDnsGlow ? "#fde047" : "#fef3c7");
+        pizzaTray.setAttribute("opacity", s.showPizza ? "1" : "0.25");
+
+        // Laptop & Server mouth moods
+        const laptopMouth = document.getElementById("laptopMouth");
+        if (s.laptopMood === "excited") {
+          laptopMouth.setAttribute("d", "M56 47 Q66 61 76 47");
+        } else {
+          laptopMouth.setAttribute("d", "M58 49 Q66 57 74 48");
+        }
+
+        // Position speech bubble dynamically
+        speechText.textContent = s.bubble;
+        const boxW = Math.max(150, s.bubble.length * 7.4 + 26);
+        speechBox.setAttribute("width", String(boxW));
+        speechText.setAttribute("x", String(boxW / 2));
+
+        let bx = pt.x - boxW / 2;
+        let by = pt.y - 68;
+        if (s.bubbleSide === "laptop") { bx = 46; by = 40; }
+        if (s.bubbleSide === "server") { bx = 520; by = 32; }
+        if (s.bubbleSide === "dns") { bx = 260; by = 68; }
+        bx = Math.max(12, Math.min(748 - boxW, bx));
+        by = Math.max(8, by);
+        speechGroup.setAttribute("transform", `translate(${bx.toFixed(0)}, ${by.toFixed(0)})`);
+
+        stageNote.textContent = s.note;
+        prevBtn.disabled = idx === 0;
+        nextBtn.disabled = idx === LESSON_1_STEPS.length - 1;
+        renderCode(s.codeLine);
+      }
+
+      function startAnim() {
+        if (state.animStep >= LESSON_1_STEPS.length - 1) state.animStep = 0;
+        state.isPlaying = true;
+        playBtn.textContent = "⏸ Pause";
+        applyStep(state.animStep);
+        if (state.timer) clearInterval(state.timer);
+        state.timer = setInterval(() => {
+          if (state.animStep < LESSON_1_STEPS.length - 1) {
+            state.animStep++;
+            applyStep(state.animStep);
+          } else {
+            stopAnim();
+          }
+        }, Math.round(2100 / state.speed));
+      }
+
+      playBtn.addEventListener("click", () => state.isPlaying ? stopAnim() : startAnim());
+      prevBtn.addEventListener("click", () => {
+        stopAnim();
+        if (state.animStep > 0) { state.animStep--; applyStep(state.animStep); }
+      });
+      nextBtn.addEventListener("click", () => {
+        stopAnim();
+        if (state.animStep < LESSON_1_STEPS.length - 1) { state.animStep++; applyStep(state.animStep); }
+      });
+      replayBtn.addEventListener("click", () => {
+        stopAnim();
+        state.animStep = 0;
+        startAnim();
+      });
+      speedBtn.addEventListener("click", () => {
+        const speeds = [0.5, 1, 2];
+        const nextIdx = (speeds.indexOf(state.speed) + 1) % speeds.length;
+        state.speed = speeds[nextIdx];
+        speedBtn.textContent = `${state.speed}x`;
+        if (state.isPlaying) startAnim();
+      });
+
+      // Open Envelope Modal
+      const openFn = () => openEnvelopeModal();
+      document.getElementById("openEnvBtn").addEventListener("click", openFn);
+      envGroup.addEventListener("click", openFn);
+
+      // Try It Yourself & Quiz Cards
+      document.getElementById("tryCardBtn").addEventListener("click", () => openWorkspace("try"));
+      document.getElementById("quizCardBtn").addEventListener("click", () => openWorkspace("quiz"));
+
+      applyStep(state.animStep);
+    }
+
+    function stopAnim() {
+      state.isPlaying = false;
+      if (state.timer) { clearInterval(state.timer); state.timer = null; }
+      const pb = document.getElementById("playBtn");
+      if (pb) pb.textContent = "▶ Play";
+    }
+
+    // =========================================================
+    // Clickable Envelope Modal
+    // =========================================================
+    function openEnvelopeModal() {
+      const modal = document.getElementById("envModal");
+      const body = document.getElementById("envModalBody");
+      const step = LESSON_1_STEPS[state.animStep];
+      const showRes = step.envMode === "res";
+
+      body.innerHTML = `
+        <p style="margin-top:0; color:var(--text-muted); font-size:0.93rem;">
+          URL anatomy: <code>https://pizza.dev/pizza?size=large</code> &rarr; <strong>Scheme</strong> + <strong>Domain</strong> + <strong>Path</strong> + <strong>Query String</strong>
+        </p>
+        <strong style="font-size:0.92rem;">HTTP Request (Client &rarr; Server)</strong>
+        <pre class="ltr-pre">GET /pizza?size=large HTTP/1.1
+Host: pizza.dev
+Accept: text/html
+
+(Empty body — GET puts parameters in the URL; POST puts data in the body!)</pre>
+        ${showRes ? `
+          <strong style="font-size:0.92rem;">HTTP Response (Server &rarr; Client)</strong>
+          <pre class="ltr-pre">HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8
+
+&lt;h1&gt;Fresh Margherita Pizza!&lt;/h1&gt;</pre>
+        ` : `
+          <div class="feedback-box warn">
+            The Server hasn't replied yet at Step ${state.animStep + 1}! Click <strong>Next</strong> to Step 4 or 5 to inspect the Response envelope too.
+          </div>
+        `}
+        <div style="margin-top:14px;">
+          <strong style="font-size:0.9rem;">Common Status Codes:</strong>
+          <div class="badge-row">
+            <span class="mini-chip">200 OK</span>
+            <span class="mini-chip">302 Redirect</span>
+            <span class="mini-chip">403 Forbidden</span>
+            <span class="mini-chip">404 Not Found</span>
+            <span class="mini-chip">500 Server Error</span>
+          </div>
+          <p style="margin:6px 0 0; font-size:0.82rem; color:var(--text-muted);">
+            Simplification note: HTTP/1.1 is shown as readable text; modern HTTP/2 and HTTP/3 send binary frames, and real DNS uses caches and multiple resolvers.
+          </p>
+        </div>
+      `;
+      modal.classList.add("open");
+    }
+
+    // =========================================================
+    // Try It Yourself + Quiz Panel
+    // =========================================================
+    function openWorkspace(mode) {
+      const panel = document.getElementById("workspacePanel");
+      state.activePanel = mode;
+      panel.classList.add("open");
+
+      if (mode === "try") {
+        panel.innerHTML = `
+          <div class="panel-header">
+            <h2>Try It Yourself: Build &amp; Send an HTTP Request</h2>
+            <button class="ctrl-btn" id="closePanelBtn">✕ Close</button>
+          </div>
+          <div class="try-grid">
+            <div class="sub-box">
+              <div class="field">
+                <label for="tryMethod">HTTP Method</label>
+                <select id="tryMethod">
+                  <option value="GET">GET (parameters go in URL)</option>
+                  <option value="POST">POST (data goes in Request Body)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="tryPath">Endpoint Path</label>
+                <select id="tryPath">
+                  <option value="/pizza">/pizza &rarr; 200 OK</option>
+                  <option value="/old-menu">/old-menu &rarr; 302 Found (Redirect)</option>
+                  <option value="/secret-recipe">/secret-recipe &rarr; 403 Forbidden</option>
+                  <option value="/sushi">/sushi &rarr; 404 Not Found</option>
+                  <option value="/broken-oven">/broken-oven &rarr; 500 Server Error</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="tryParam">Topping / Order Note (safely escaped)</label>
+                <input id="tryParam" type="text" value="pepperoni" maxlength="25" />
+              </div>
+              <button class="ctrl-btn play-btn" id="sendTryBtn">Send Envelope</button>
+            </div>
+            <div class="sub-box">
+              <strong>Live Wire Output</strong>
+              <div id="tryResultArea" style="margin-top:10px; font-size:0.9rem; color:var(--text-muted);">
+                Pick a method and path, then click <strong>Send Envelope</strong>!
+              </div>
+            </div>
+          </div>
+        `;
+
+        panel.querySelector("#sendTryBtn").addEventListener("click", () => {
+          const method = panel.querySelector("#tryMethod").value;
+          const path = panel.querySelector("#tryPath").value;
+          const rawVal = panel.querySelector("#tryParam").value.trim() || "cheese";
+          const encoded = encodeURIComponent(rawVal);
+
+          const targetUrl = method === "GET" ? `${path}?topping=${encoded}` : path;
+          const reqHeaders = method === "POST"
+            ? `Host: pizza.dev\nContent-Type: application/x-www-form-urlencoded`
+            : `Host: pizza.dev\nAccept: text/html`;
+          const reqBody = method === "POST" ? `topping=${encoded}` : `(no body)`;
+
+          const table = {
+            "/pizza": { cls: "st-200", code: "200 OK", headers: "Content-Type: text/html", body: `<h1>Order ready: ${rawVal} pizza!</h1>` },
+            "/old-menu": { cls: "st-302", code: "302 Found", headers: "Location: /pizza", body: `Redirecting browser to /pizza...` },
+            "/secret-recipe": { cls: "st-403", code: "403 Forbidden", headers: "Content-Type: text/plain", body: `Access denied! Secret sauce is staff-only.` },
+            "/sushi": { cls: "st-404", code: "404 Not Found", headers: "Content-Type: text/plain", body: `Not found: This is a pizza server, not a sushi bar!` },
+            "/broken-oven": { cls: "st-500", code: "500 Internal Server Error", headers: "Content-Type: text/plain", body: `Server error: The kitchen oven crashed.` }
+          };
+          const res = table[path];
+
+          const area = panel.querySelector("#tryResultArea");
+          area.innerHTML = "";
+
+          const dnsLine = document.createElement("div");
+          dnsLine.style.marginBottom = "8px";
+          dnsLine.style.fontWeight = "700";
+          dnsLine.textContent = "1. DNS Lookup: pizza.dev -> 93.184.216.34";
+
+          const reqTitle = document.createElement("div");
+          reqTitle.style.fontWeight = "700";
+          reqTitle.textContent = "2. Request Sent:";
+          const reqPre = document.createElement("pre");
+          reqPre.className = "ltr-pre";
+          reqPre.textContent = `${method} ${targetUrl} HTTP/1.1\n${reqHeaders}\n\n${reqBody}`;
+
+          const resTitle = document.createElement("div");
+          resTitle.style.fontWeight = "700";
+          resTitle.textContent = "3. Response Received: ";
+          const pill = document.createElement("span");
+          pill.className = `status-pill ${res.cls}`;
+          pill.textContent = res.code;
+          resTitle.appendChild(pill);
+
+          const resPre = document.createElement("pre");
+          resPre.className = "ltr-pre";
+          resPre.textContent = `HTTP/1.1 ${res.code}\n${res.headers}\n\n${res.body}`;
+
+          area.appendChild(dnsLine);
+          area.appendChild(reqTitle);
+          area.appendChild(reqPre);
+          area.appendChild(resTitle);
+          area.appendChild(resPre);
+        });
+      }
+
+      if (mode === "quiz") {
+        const question = "You submit a form with sensitive information (like a password), so it should go inside the HTTP request body rather than the URL. Which method is used, and what status code means the server succeeded?";
+        const options = [
+          "GET method, and status code 404",
+          "POST method, and status code 200",
+          "POST method, and status code 500",
+          "GET method, and status code 302"
+        ];
+        const correctIdx = 1;
+        const explanation = "POST places form data inside the HTTP request body instead of exposing it in the URL query string, and 200 OK means the server processed the request successfully!";
+
+        panel.innerHTML = `
+          <div class="panel-header">
+            <h2>Quiz Time: Lesson 1 Check</h2>
+            <button class="ctrl-btn" id="closePanelBtn">✕ Close</button>
+          </div>
+          <p style="font-weight:700; margin-top:0;">${escapeText(question)}</p>
+          <div class="quiz-opts" id="quizOpts"></div>
+          <div id="quizFeedback"></div>
+        `;
+
+        const optsEl = panel.querySelector("#quizOpts");
+        const fbEl = panel.querySelector("#quizFeedback");
+
+        options.forEach((opt, i) => {
+          const b = document.createElement("button");
+          b.className = "quiz-opt";
+          b.textContent = opt;
+          b.addEventListener("click", () => {
+            optsEl.querySelectorAll(".quiz-opt").forEach((btn, j) => {
+              btn.classList.remove("correct", "wrong");
+              if (j === correctIdx) btn.classList.add("correct");
+              else if (j === i) btn.classList.add("wrong");
+            });
+
+            fbEl.innerHTML = "";
+            const msg = document.createElement("div");
+            if (i === correctIdx) {
+              msg.className = "feedback-box ok";
+              msg.textContent = `Correct! ${explanation}`;
+              markCompleted(1);
+            } else {
+              msg.className = "feedback-box warn";
+              msg.textContent = `Not quite — ${explanation}`;
+            }
+            fbEl.appendChild(msg);
+          });
+          optsEl.appendChild(b);
+        });
+      }
+
+      panel.querySelector("#closePanelBtn").addEventListener("click", () => {
+        panel.classList.remove("open");
+        state.activePanel = null;
+      });
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    // =========================================================
+    // Theme, Mobile Drawer & Modal Wiring
+    // =========================================================
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      state.theme = state.theme === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", state.theme);
+    });
+
+    function closeMobileSidebar() {
+      document.getElementById("sidebar").classList.remove("open");
+      document.getElementById("sidebarBackdrop").classList.remove("open");
+    }
+
+    document.addEventListener("click", (e) => {
+      if (e.target.id === "menuBtn") {
+        document.getElementById("sidebar").classList.add("open");
+        document.getElementById("sidebarBackdrop").classList.add("open");
+      }
+    });
+
+    document.getElementById("sidebarBackdrop").addEventListener("click", closeMobileSidebar);
+
+    document.getElementById("closeEnvBtn").addEventListener("click", () => {
+      document.getElementById("envModal").classList.remove("open");
+    });
+
+    document.getElementById("envModal").addEventListener("click", (e) => {
+      if (e.target.id === "envModal") document.getElementById("envModal").classList.remove("open");
+    });
+
+    // Boot
+    renderSidebar();
+    renderMain();
+  </script>
+</body>
+</html>
