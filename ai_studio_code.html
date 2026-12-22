@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -29,7 +30,7 @@
       --code-bg: #232938;
       --code-bar: #1b202d;
       --code-text: #e2e8f0;
-      --code-hl-bg: rgba(250, 204, 21, 0.2);
+      --code-hl-bg: rgba(250, 204, 21, 0.22);
       --code-hl-border: #facc15;
       --shadow: 0 10px 28px -8px rgba(24, 32, 50, 0.08);
       --radius: 20px;
@@ -70,9 +71,8 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    button, input, select { font-family: inherit; }
+    button, input, select, textarea { font-family: inherit; }
 
-    /* Layout Shell */
     .app-layout {
       display: flex;
       min-height: 100vh;
@@ -83,7 +83,7 @@
       align-items: flex-start;
     }
 
-    /* Sidebar Card */
+    /* Sidebar */
     .sidebar {
       width: 280px;
       flex-shrink: 0;
@@ -121,7 +121,6 @@
       line-height: 1.15;
     }
 
-    /* Pill Theme Toggle */
     .theme-switch {
       display: inline-flex;
       align-items: center;
@@ -144,7 +143,6 @@
     html[data-theme="light"] .theme-opt.sun { background: #ffffff; box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
     html[data-theme="dark"] .theme-opt.moon { background: #2c3552; box-shadow: 0 1px 4px rgba(0,0,0,0.3); }
 
-    /* Progress Block */
     .progress-meta {
       display: flex;
       justify-content: space-between;
@@ -168,7 +166,6 @@
       transition: width 0.4s ease;
     }
 
-    /* Lesson List */
     .lesson-list {
       list-style: none;
       margin: 0;
@@ -201,11 +198,9 @@
       color: var(--sidebar-active-text);
       font-weight: 700;
     }
-    .lesson-btn.locked { opacity: 0.62; }
     .lesson-label { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .lesson-status { flex-shrink: 0; display: grid; place-items: center; }
 
-    /* Sidebar Mascot Footer Dock */
     .sidebar-dock {
       margin-top: 12px;
       padding-top: 12px;
@@ -227,7 +222,7 @@
     }
     .dock-item:hover { transform: translateY(-3px); }
 
-    /* Main Content Area */
+    /* Main Content */
     .main-area {
       flex: 1;
       min-width: 0;
@@ -242,12 +237,11 @@
 
     .lesson-heading {
       margin: 0 0 14px;
-      font-size: clamp(1.65rem, 3vw, 2.15rem);
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
       font-weight: 800;
       letter-spacing: -0.02em;
     }
 
-    /* Orange Short Story Banner */
     .story-banner {
       background: var(--story-bg);
       border: 1px solid var(--story-border);
@@ -260,7 +254,7 @@
       font-size: 0.96rem;
     }
 
-    /* White Dotted Animation Stage Card */
+    /* Animation Stage */
     .stage-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -276,7 +270,7 @@
       background-image: radial-gradient(var(--stage-dot) 1.5px, transparent 1.5px);
       background-size: 18px 18px;
       min-height: 315px;
-      padding: 18px 20px 10px;
+      padding: 14px 18px 8px;
       overflow: hidden;
     }
 
@@ -284,7 +278,7 @@
       width: 100%;
       height: auto;
       display: block;
-      max-height: 295px;
+      max-height: 330px;
       overflow: visible;
     }
 
@@ -400,8 +394,8 @@
     .code-body {
       padding: 12px 0;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.87rem;
-      line-height: 1.65;
+      font-size: 0.85rem;
+      line-height: 1.62;
       color: var(--code-text);
       overflow-x: auto;
       flex: 1;
@@ -434,7 +428,7 @@
       color: #cbd5e1;
     }
 
-    /* Action Cards (Try It Yourself + Quiz Time) */
+    /* Action Cards */
     .action-pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -481,7 +475,7 @@
       font-weight: 600;
     }
 
-    /* Expandable Workspace Panel (for Try It & Quiz) */
+    /* Expandable Try It / Quiz Panel */
     .workspace-panel {
       margin-top: 18px;
       background: var(--surface);
@@ -554,7 +548,6 @@
     .st-404 { background: #fee2e2; color: #991b1b; }
     .st-500 { background: #fee2e2; color: #991b1b; }
 
-    /* Quiz Options */
     .quiz-opts {
       display: flex;
       flex-direction: column;
@@ -586,8 +579,9 @@
     }
     .feedback-box.ok { background: var(--try-bg); border: 1px solid var(--try-border); }
     .feedback-box.warn { background: var(--story-bg); border: 1px solid var(--story-border); }
+    .feedback-box.bad { background: #ffe4e6; border: 1px solid #fda4af; color: #9f1239; }
+    html[data-theme="dark"] .feedback-box.bad { background: rgba(244,63,94,0.18); color: #fecdd3; }
 
-    /* Envelope Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -603,7 +597,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 22px;
-      max-width: 640px;
+      max-width: 660px;
       width: 100%;
       max-height: 86vh;
       overflow-y: auto;
@@ -627,6 +621,20 @@
       border: 1px solid var(--border);
     }
 
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .drawer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+    }
+
     .sidebar-backdrop {
       display: none;
       position: fixed;
@@ -635,7 +643,7 @@
       z-index: 35;
     }
 
-    /* Keyframe Animations for Inline SVG Characters */
+    /* Keyframes for SVG Characters */
     @keyframes blinkEye {
       0%, 92%, 100% { transform: scaleY(1); }
       96% { transform: scaleY(0.1); }
@@ -655,6 +663,14 @@
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-3px); }
     }
+    @keyframes spinGear {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes confettiFall {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(7px) rotate(18deg); }
+    }
     @keyframes panelPop {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
@@ -665,6 +681,8 @@
     .svg-wing { transform-box: fill-box; transform-origin: right center; animation: wingBeat 0.45s ease-in-out infinite; }
     .svg-dash { animation: dashMove 1.2s linear infinite; }
     .svg-ninja-peek { animation: ninjaPeek 2.4s ease-in-out infinite; }
+    .svg-spin { transform-box: fill-box; transform-origin: center; animation: spinGear 5s linear infinite; }
+    .svg-confetti { transform-box: fill-box; transform-origin: center; animation: confettiFall 2.2s ease-in-out infinite; }
 
     @media (max-width: 1020px) {
       .bottom-grid { grid-template-columns: 1fr; }
@@ -696,7 +714,6 @@
     <aside class="sidebar" id="sidebar" aria-label="Course navigation">
       <div class="sidebar-head">
         <div class="brand-wrap">
-          <!-- Cute Inline SVG Globe Logo -->
           <svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true">
             <circle cx="22" cy="22" r="19" fill="#93c5fd" stroke="#1e293b" stroke-width="2.2"/>
             <path d="M12 15 Q18 10 24 16 Q29 19 25 27 Q18 29 12 22 Z" fill="#86efac" stroke="#1e293b" stroke-width="1.4"/>
@@ -733,26 +750,24 @@
 
       <ul class="lesson-list" id="lessonList"></ul>
 
-      <!-- 4 Cute Character Mascots Dock (SVG Only) -->
+      <!-- 4 Mascots Footer Dock -->
       <div class="sidebar-dock" aria-hidden="true">
-        <!-- Apache Feather Waiter -->
         <div class="dock-item" title="Apache">
           <svg width="32" height="32" viewBox="0 0 40 40">
-            <path d="M22 4 C30 9 30 23 20 33 C14 27 14 14 22 4 Z" fill="url(#featherGrad)" stroke="#1e293b" stroke-width="1.8"/>
             <defs>
-              <linearGradient id="featherGrad" x1="0" y1="0" x2="1" y2="1">
+              <linearGradient id="dockFeatherGrad" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#fb7185"/>
                 <stop offset="50%" stop-color="#f59e0b"/>
                 <stop offset="100%" stop-color="#a855f7"/>
               </linearGradient>
             </defs>
+            <path d="M22 4 C30 9 30 23 20 33 C14 27 14 14 22 4 Z" fill="url(#dockFeatherGrad)" stroke="#1e293b" stroke-width="1.8"/>
             <circle class="svg-eye" cx="19" cy="18" r="1.4" fill="#1e293b"/>
             <circle class="svg-eye" cx="24" cy="18" r="1.4" fill="#1e293b"/>
             <path d="M20 21 Q21.5 23 23 21" fill="none" stroke="#1e293b" stroke-width="1.4" stroke-linecap="round"/>
             <line x1="20" y1="33" x2="18" y2="38" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
           </svg>
         </div>
-        <!-- Nginx Green Robot -->
         <div class="dock-item" title="Nginx">
           <svg width="32" height="32" viewBox="0 0 40 40">
             <rect x="6" y="7" width="28" height="27" rx="7" fill="#4ade80" stroke="#1e293b" stroke-width="2"/>
@@ -763,7 +778,6 @@
             <path d="M17 24 Q20 27 23 24" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
         </div>
-        <!-- PHP Blue Elephant -->
         <div class="dock-item" title="PHP">
           <svg width="34" height="34" viewBox="0 0 44 40">
             <ellipse cx="11" cy="20" rx="6" ry="8" fill="#93c5fd" stroke="#1e293b" stroke-width="1.8"/>
@@ -775,7 +789,6 @@
             <circle class="svg-eye" cx="26" cy="18" r="1.7" fill="#1e293b"/>
           </svg>
         </div>
-        <!-- MySQL Filing Cabinet -->
         <div class="dock-item" title="MySQL">
           <svg width="32" height="32" viewBox="0 0 40 40">
             <rect x="8" y="6" width="24" height="29" rx="4" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.9"/>
@@ -790,18 +803,17 @@
       </div>
     </aside>
 
-    <!-- Main Content -->
+    <!-- Main Area -->
     <main class="main-area">
       <div class="mobile-topbar">
         <button class="ctrl-btn" id="menuBtn">☰ Lessons</button>
         <span style="font-size:0.86rem; font-weight:700; color:var(--text-muted);" id="mobileCrumb">Lesson 1 of 13</span>
       </div>
-
       <div id="lessonMount"></div>
     </main>
   </div>
 
-  <!-- Interactive Clickable Envelope Modal -->
+  <!-- Interactive Envelope Modal -->
   <div class="modal-backdrop" id="envModal" role="dialog" aria-modal="true" aria-labelledby="envModalTitle">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
@@ -826,8 +838,185 @@
     }
 
     // =========================================================
-    // Mini SVG Icons for Sidebar (No Emojis as Characters!)
+    // Reusable Inline SVG Character Parts
     // =========================================================
+    const SVG_DEFS = `
+      <defs>
+        <marker id="arrBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 1 L10 5 L0 9 z" fill="#60a5fa"/>
+        </marker>
+        <marker id="arrGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 1 L10 5 L0 9 z" fill="#4ade80"/>
+        </marker>
+        <marker id="arrRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 1 L10 5 L0 9 z" fill="#f87171"/>
+        </marker>
+        <marker id="arrGray" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 1 L10 5 L0 9 z" fill="#64748b"/>
+        </marker>
+        <linearGradient id="stageFeatherGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fb7185"/>
+          <stop offset="50%" stop-color="#f59e0b"/>
+          <stop offset="100%" stop-color="#a855f7"/>
+        </linearGradient>
+      </defs>
+    `;
+
+    function miniLaptop(x, y, scale = 1, mood = "happy", label = "Browser") {
+      const mouth = mood === "shocked"
+        ? `<circle cx="66" cy="52" r="5" fill="#1e293b"/>`
+        : mood === "excited"
+        ? `<path d="M56 47 Q66 61 76 47" fill="#fb7185" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>`
+        : `<path d="M58 49 Q66 57 74 48" fill="#fb7185" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>`;
+      return `
+        <g transform="translate(${x},${y}) scale(${scale})">
+          <path d="M18 68 Q2 52 8 36" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="8" cy="35" r="5" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+          <path d="M114 68 Q130 52 124 36" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="124" cy="35" r="5" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+          <rect x="20" y="12" width="92" height="66" rx="9" fill="#94a3b8" stroke="#1e293b" stroke-width="2.6"/>
+          <rect x="27" y="19" width="78" height="50" rx="5" fill="#eff6ff" stroke="#1e293b" stroke-width="1.8"/>
+          <circle class="svg-eye" cx="50" cy="40" r="4.5" fill="#1e293b"/>
+          <circle cx="48.5" cy="38.5" r="1.5" fill="#ffffff"/>
+          <circle class="svg-eye" cx="80" cy="40" r="4.5" fill="#1e293b"/>
+          <circle cx="78.5" cy="38.5" r="1.5" fill="#ffffff"/>
+          <circle cx="41" cy="47" r="4" fill="#fda4af" opacity="0.75"/>
+          <circle cx="89" cy="47" r="4" fill="#fda4af" opacity="0.75"/>
+          ${mouth}
+          <path d="M16 80 L116 80 L134 100 L6 100 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="2.6" stroke-linejoin="round"/>
+          <rect x="54" y="90" width="24" height="5" rx="2" fill="#64748b"/>
+          ${label ? `<text x="70" y="122" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">${escapeText(label)}</text>` : ""}
+        </g>`;
+    }
+
+    function miniServer(x, y, scale = 1, mood = "happy", label = "Server") {
+      const mouth = mood === "shocked"
+        ? `<circle cx="67" cy="64" r="5" fill="#1e293b"/>`
+        : `<path d="M61 62 Q67 69 73 62" fill="#fb7185" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>`;
+      return `
+        <g transform="translate(${x},${y}) scale(${scale})">
+          <rect x="34" y="16" width="66" height="102" rx="11" fill="#cbd5e1" stroke="#1e293b" stroke-width="2.6"/>
+          <rect x="41" y="23" width="52" height="88" rx="6" fill="#e2e8f0"/>
+          <rect x="46" y="28" width="42" height="10" rx="3" fill="#94a3b8"/>
+          <circle cx="53" cy="33" r="2.2" fill="#22c55e"/>
+          <circle cx="60" cy="33" r="2.2" fill="#38bdf8"/>
+          <circle class="svg-eye" cx="55" cy="54" r="4" fill="#1e293b"/>
+          <circle class="svg-eye" cx="79" cy="54" r="4" fill="#1e293b"/>
+          <circle cx="48" cy="60" r="3.4" fill="#fda4af" opacity="0.8"/>
+          <circle cx="86" cy="60" r="3.4" fill="#fda4af" opacity="0.8"/>
+          ${mouth}
+          <polygon points="58,74 67,78 58,82" fill="#334155"/>
+          <polygon points="76,74 67,78 76,82" fill="#334155"/>
+          <line x1="48" y1="92" x2="86" y2="92" stroke="#64748b" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="48" y1="99" x2="86" y2="99" stroke="#64748b" stroke-width="2.4" stroke-linecap="round"/>
+          ${label ? `<text x="67" y="138" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">${escapeText(label)}</text>` : ""}
+        </g>`;
+    }
+
+    function miniNinja(x, y, scale = 1, mood = "evil", label = "Attacker") {
+      const eyes = mood === "dizzy"
+        ? `<circle cx="30" cy="32" r="5" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+           <circle cx="46" cy="32" r="5" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+           <circle cx="30" cy="32" r="1.7" fill="#1e293b"/>
+           <circle cx="46" cy="32" r="1.7" fill="#1e293b"/>`
+        : mood === "cry"
+        ? `<path d="M26 32 Q30 29 34 32" fill="none" stroke="#1e293b" stroke-width="2"/>
+           <path d="M42 32 Q46 29 50 32" fill="none" stroke="#1e293b" stroke-width="2"/>
+           <path d="M29 35 Q28 42 30 44" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
+           <path d="M47 35 Q48 42 46 44" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>`
+        : `<circle class="svg-eye" cx="31" cy="32" r="2.6" fill="#1e293b"/>
+           <circle class="svg-eye" cx="45" cy="32" r="2.6" fill="#1e293b"/>`;
+      return `
+        <g transform="translate(${x},${y}) scale(${scale})">
+          <rect x="24" y="48" width="28" height="26" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="38" cy="32" r="20" fill="#1e293b" stroke="#0f172a" stroke-width="2.2"/>
+          <rect x="19" y="16" width="38" height="6" rx="3" fill="#ef4444"/>
+          <path d="M56 19 L68 14 L64 23 Z" fill="#ef4444"/>
+          <rect x="22" y="24" width="32" height="14" rx="7" fill="#fde68a"/>
+          ${eyes}
+          ${label ? `<text x="38" y="92" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">${escapeText(label)}</text>` : ""}
+        </g>`;
+    }
+
+    function miniApache(x, y, scale = 1, label = "Apache") {
+      return `
+        <g transform="translate(${x},${y}) scale(${scale})">
+          <path d="M32 6 C46 14 46 38 28 56 C16 44 18 22 32 6 Z" fill="url(#stageFeatherGrad)" stroke="#1e293b" stroke-width="2.2"/>
+          <circle class="svg-eye" cx="27" cy="30" r="2" fill="#1e293b"/>
+          <circle class="svg-eye" cx="35" cy="30" r="2" fill="#1e293b"/>
+          <path d="M29 35 Q31 38 33 35" fill="none" stroke="#1e293b" stroke-width="1.7" stroke-linecap="round"/>
+          <rect x="20" y="54" width="18" height="18" rx="4" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+          <polygon points="24,55 29,58 24,61" fill="#334155"/>
+          <polygon points="34,55 29,58 34,61" fill="#334155"/>
+          ${label ? `<text x="29" y="90" text-anchor="middle" font-size="13.5" font-weight="800" fill="currentColor">${escapeText(label)}</text>` : ""}
+        </g>`;
+    }
+
+    function miniNginx(x, y, scale = 1, label = "Nginx") {
+      return `
+        <g transform="translate(${x},${y}) scale(${scale})">
+          <path d="M8 28 Q8 8 30 8 Q52 8 52 28" fill="none" stroke="#334155" stroke-width="4"/>
+          <rect x="4" y="22" width="7" height="14" rx="3" fill="#475569"/>
+          <rect x="49" y="22" width="7" height="14" rx="3" fill="#475569"/>
+          <rect x="10" y="14" width="40" height="38" rx="9" fill="#4ade80" stroke="#1e293b" stroke-width="2.2"/>
+          <circle class="svg-eye" cx="23" cy="31" r="2.8" fill="#1e293b"/>
+          <circle class="svg-eye" cx="37" cy="31" r="2.8" fill="#1e293b"/>
+          <circle cx="18" cy="36" r="2.4" fill="#fda4af"/>
+          <circle cx="42" cy="36" r="2.4" fill="#fda4af"/>
+          <path d="M26 37 Q30 41 34 37" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+          <rect x="16" y="52" width="28" height="20" rx="5" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+          ${label ? `<text x="30" y="90" text-anchor="middle" font-size="13.5" font-weight="800" fill="currentColor">${escapeText(label)}</text>` : ""}
+        </g>`;
+    }
+
+    function miniPhp(x, y, scale = 1, label = "PHP Engine") {
+      return `
+        <g transform="translate(${x},${y}) scale(${scale})">
+          <ellipse cx="14" cy="34" rx="10" ry="14" fill="#93c5fd" stroke="#1e293b" stroke-width="2.2"/>
+          <ellipse cx="56" cy="34" rx="10" ry="14" fill="#93c5fd" stroke="#1e293b" stroke-width="2.2"/>
+          <ellipse cx="35" cy="40" rx="22" ry="20" fill="#bfdbfe" stroke="#1e293b" stroke-width="2.2"/>
+          <circle cx="35" cy="24" r="14" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
+          <path d="M35 34 Q35 50 44 48" fill="none" stroke="#1e293b" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M35 34 Q35 50 44 48" fill="none" stroke="#bfdbfe" stroke-width="3" stroke-linecap="round"/>
+          <circle class="svg-eye" cx="28" cy="25" r="2.5" fill="#1e293b"/>
+          <circle class="svg-eye" cx="42" cy="25" r="2.5" fill="#1e293b"/>
+          <circle cx="23" cy="30" r="2.4" fill="#fda4af"/>
+          <circle cx="47" cy="30" r="2.4" fill="#fda4af"/>
+          ${label ? `<text x="35" y="78" text-anchor="middle" font-size="13.5" font-weight="800" fill="currentColor">${escapeText(label)}</text>` : ""}
+        </g>`;
+    }
+
+    function miniMysql(x, y, scale = 1, label = "MySQL") {
+      return `
+        <g transform="translate(${x},${y}) scale(${scale})">
+          <rect x="6" y="8" width="54" height="62" rx="7" fill="#cbd5e1" stroke="#1e293b" stroke-width="2.4"/>
+          <rect x="12" y="15" width="42" height="22" rx="4" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.8"/>
+          <rect x="12" y="42" width="42" height="22" rx="4" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.8"/>
+          <circle class="svg-eye" cx="25" cy="24" r="2.2" fill="#1e293b"/>
+          <circle class="svg-eye" cx="41" cy="24" r="2.2" fill="#1e293b"/>
+          <path d="M29 29 Q33 33 37 29" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="25" y1="53" x2="41" y2="53" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+          ${label ? `<text x="33" y="88" text-anchor="middle" font-size="13.5" font-weight="800" fill="currentColor">${escapeText(label)}</text>` : ""}
+        </g>`;
+    }
+
+    function miniEnvelope(x, y, fill = "#fef3c7", locked = false) {
+      return `
+        <g transform="translate(${x},${y})">
+          <g class="svg-wing"><path d="M-20 0 Q-34 -12 -30 2 Q-35 8 -20 8" fill="#fff" stroke="#1e293b" stroke-width="1.8"/></g>
+          <g class="svg-wing"><path d="M20 0 Q34 -12 30 2 Q35 8 20 8" fill="#fff" stroke="#1e293b" stroke-width="1.8"/></g>
+          <rect x="-20" y="-10" width="40" height="27" rx="5" fill="${fill}" stroke="#1e293b" stroke-width="2"/>
+          <path d="M-20 -8 L0 6 L20 -8" fill="#fde68a" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/>
+          ${locked ? `
+            <rect x="-8" y="-2" width="16" height="13" rx="3" fill="#f59e0b" stroke="#1e293b" stroke-width="1.8"/>
+            <path d="M-4 -2 V-6 A4 4 0 0 1 4 -6 V-2" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+          ` : `
+            <circle class="svg-eye" cx="-7" cy="7" r="1.8" fill="#1e293b"/>
+            <circle class="svg-eye" cx="7" cy="7" r="1.8" fill="#1e293b"/>
+          `}
+        </g>`;
+    }
+
     function sidebarIcon(id) {
       const icons = {
         1: `<svg width="18" height="18" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" fill="#93c5fd" stroke="#1e293b" stroke-width="1.8"/><path d="M1 18h22l-2 2H3z" fill="#64748b"/></svg>`,
@@ -847,22 +1036,1023 @@
       return icons[id] || "";
     }
 
-    const LESSONS_META = [
-      { id: 1, title: "Client & Server", ready: true },
-      { id: 2, title: "HTTP vs HTTPS", ready: false },
-      { id: 3, title: "Server vs Web Server", ready: false },
-      { id: 4, title: "Apache vs Nginx", ready: false },
-      { id: 5, title: "PHP Execution", ready: false },
-      { id: 6, title: "Superglobals", ready: false },
-      { id: 7, title: "PHP & MySQL", ready: false },
-      { id: 8, title: "Cookies & Sessions", ready: false },
-      { id: 9, title: "Passwords", ready: false },
-      { id: 10, title: "SQL Injection", ready: false },
-      { id: 11, title: "XSS", ready: false },
-      { id: 12, title: "CSRF", ready: false },
-      { id: 13, title: "Final Review", ready: false }
+    // =========================================================
+    // ALL 13 LESSONS DATA
+    // =========================================================
+    const LESSONS = [
+      {
+        id: 1,
+        sidebarTitle: "Client & Server",
+        heading: "1. Client and Server",
+        story: "Like ordering a pizza by mail! Your Browser (Client) sends an order envelope to the Server (using DNS to look up its IP address), and the Server sends back the hot webpage.",
+        storyIcon: `<svg width="28" height="28" viewBox="0 0 32 32"><path d="M5 7 Q16 3 27 7 L16 28 Z" fill="#fde047" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/><path d="M4 7 Q16 2 28 7" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="13" r="2.2" fill="#ef4444"/><circle cx="19" cy="16" r="2" fill="#ef4444"/></svg>`,
+        codeFile: "http-exchange.txt",
+        trySub: "Write & send your request!",
+        hasEnvelopeBtn: true,
+        code: [
+          { text: "GET /pizza?size=large HTTP/1.1", note: "Request line: Method (GET), Path (/pizza), Query (?size=large), and HTTP version." },
+          { text: "Host: pizza.dev", note: "Host header: Tells the server which domain name was requested (resolved via DNS)." },
+          { text: "Accept: text/html", note: "Header: Tells the server the browser expects an HTML webpage in return." },
+          { text: "", note: "Blank line separates headers from the body (GET requests normally have an empty body)." },
+          { text: "HTTP/1.1 200 OK", note: "Status line: 200 OK means success! Others: 302 Redirect, 403 Forbidden, 404 Not Found, 500 Error." },
+          { text: "Content-Type: text/html; charset=UTF-8", note: "Response header: Tells the browser how to decode the response body." },
+          { text: "<h1>Fresh Margherita Pizza!</h1>", note: "Response body: The HTML content the browser renders on screen." }
+        ],
+        steps: [
+          { codeLine: 0, note: "Step 1: Browser packs an HTTP GET /pizza request into a winged envelope." },
+          { codeLine: 1, note: "Step 2: Quick DNS Lookup turns pizza.dev into IP 93.184.216.34." },
+          { codeLine: 2, note: "Step 3: Request envelope flies along the blue dashed path with headers to the Server." },
+          { codeLine: 4, note: "Step 4: Server reads /pizza and replies with status code 200 OK." },
+          { codeLine: 6, note: "Step 5: Response flies back along the green path. Browser renders the HTML!" }
+        ],
+        buildScene() {
+          return `
+            <svg class="stage-svg" viewBox="0 0 760 280">
+              ${SVG_DEFS}
+              <path id="reqPath1" class="svg-dash" d="M 215 110 Q 380 42 545 118" fill="none" stroke="#60a5fa" stroke-width="3.2" stroke-dasharray="8 7" marker-end="url(#arrBlue)"/>
+              <path id="resPath1" class="svg-dash" d="M 545 178 Q 380 226 225 186" fill="none" stroke="#4ade80" stroke-width="3.2" stroke-dasharray="8 7" marker-end="url(#arrGreen)"/>
+              <g transform="translate(335, 14)">
+                <line x1="45" y1="30" x2="45" y2="54" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>
+                <rect id="l1DnsBoard" x="0" y="6" width="90" height="26" rx="7" fill="#fef3c7" stroke="#1e293b" stroke-width="2"/>
+                <text x="45" y="18" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e293b">DNS Lookup</text>
+                <text x="45" y="28" text-anchor="middle" font-size="8.2" font-weight="700" fill="#475569">93.184.216.34</text>
+              </g>
+              <text x="382" y="195" text-anchor="middle" font-size="14" font-weight="800" fill="#22c55e">200 OK</text>
+              ${miniLaptop(68, 92, 1, "happy", "Browser (Client)")}
+              ${miniServer(556, 78, 1, "happy", "Server")}
+              <g id="l1Pizza" transform="translate(560, 148)" opacity="0.3">
+                <ellipse cx="0" cy="0" rx="24" ry="7" fill="#f1f5f9" stroke="#1e293b" stroke-width="2"/>
+                <path d="M-12 -2 L6 -19 L16 -2 Z" fill="#fde047" stroke="#1e293b" stroke-width="1.8"/>
+              </g>
+              <g class="svg-ninja-peek" transform="translate(465, 224)">
+                <circle cx="52" cy="24" r="19" fill="#334155" stroke="#1e293b" stroke-width="2.2"/>
+                <rect x="33" y="15" width="38" height="10" rx="5" fill="#fde68a" stroke="#1e293b" stroke-width="1.5"/>
+                <circle class="svg-eye" cx="45" cy="20" r="2.2" fill="#1e293b"/>
+                <circle class="svg-eye" cx="59" cy="20" r="2.2" fill="#1e293b"/>
+                <path d="M33 13 Q52 10 71 13" fill="none" stroke="#ef4444" stroke-width="3"/>
+                <path d="M8 46 Q6 28 22 30 Q26 19 38 28 Q52 24 62 32 Q76 22 86 33 Q96 31 94 46 Z" fill="#4ade80" stroke="#1e293b" stroke-width="2.2"/>
+              </g>
+              <g id="l1Env" transform="translate(260, 82)" style="cursor:pointer;">
+                ${miniEnvelope(0, 0, "#fef3c7", false)}
+              </g>
+              <g id="l1Bubble" transform="translate(50, 38)">
+                <rect id="l1BBox" x="0" y="0" width="160" height="32" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+                <text id="l1BText" x="80" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">GET /pizza HTTP/1.1</text>
+              </g>
+            </svg>`;
+        },
+        onStep(stepIdx) {
+          const map = [
+            { arc: "reqPath1", t: 0.08, text: "GET /pizza HTTP/1.1", bx: 48, by: 36, dns: false, pizza: 0.25, color: "#fef3c7" },
+            { arc: "reqPath1", t: 0.36, text: "DNS -> 93.184.216.34", bx: 280, by: 68, dns: true, pizza: 0.25, color: "#fef3c7" },
+            { arc: "reqPath1", t: 0.78, text: "Accept: text/html", bx: 410, by: 24, dns: false, pizza: 0.25, color: "#fef3c7" },
+            { arc: "resPath1", t: 0.14, text: "200 OK! Fresh HTML!", bx: 510, by: 34, dns: false, pizza: 1, color: "#d1fae5" },
+            { arc: "resPath1", t: 0.90, text: "Rendered <h1>Pizza!</h1>", bx: 48, by: 36, dns: false, pizza: 1, color: "#d1fae5" }
+          ];
+          const s = map[stepIdx];
+          const p = document.getElementById(s.arc);
+          const pt = p.getPointAtLength(p.getTotalLength() * s.t);
+          document.getElementById("l1Env").setAttribute("transform", `translate(${pt.x.toFixed(1)}, ${(pt.y - 4).toFixed(1)})`);
+          document.getElementById("l1Env").querySelector("rect").setAttribute("fill", s.color);
+          document.getElementById("l1DnsBoard").setAttribute("fill", s.dns ? "#fde047" : "#fef3c7");
+          document.getElementById("l1Pizza").setAttribute("opacity", String(s.pizza));
+          const txt = document.getElementById("l1BText");
+          const box = document.getElementById("l1BBox");
+          txt.textContent = s.text;
+          const w = Math.max(148, s.text.length * 7.2 + 24);
+          box.setAttribute("width", String(w));
+          txt.setAttribute("x", String(w / 2));
+          document.getElementById("l1Bubble").setAttribute("transform", `translate(${s.bx}, ${s.by})`);
+        },
+        quiz: {
+          q: "You submit a login form so your password travels in the HTTP request body instead of the URL. Which method is used, and which status code means success?",
+          opts: ["GET and 404", "POST and 200", "POST and 500", "GET and 302"],
+          ans: 1,
+          exp: "POST sends form data in the HTTP request body instead of the URL query string, and 200 OK means the server succeeded!"
+        }
+      },
+
+      {
+        id: 2,
+        sidebarTitle: "HTTP vs HTTPS",
+        heading: "2. HTTP vs HTTPS",
+        story: "Sending a postcard vs. locking it in a safe! Plain HTTP lets Wi-Fi attackers read your message, while HTTPS uses TLS & certificates to lock it—though HTTPS still does NOT prevent SQL Injection or XSS.",
+        storyIcon: `<svg width="28" height="28" viewBox="0 0 32 32"><rect x="7" y="14" width="18" height="13" rx="3" fill="#fbbf24" stroke="#1e293b" stroke-width="2"/><path d="M11 14V10a5 5 0 0 1 10 0v4" fill="none" stroke="#1e293b" stroke-width="2"/></svg>`,
+        codeFile: "tls-wire.txt",
+        trySub: "Switch HTTP & HTTPS",
+        code: [
+          { text: "POST /login HTTP/1.1  # Plain HTTP", note: "No encryption! Anyone on the same Wi-Fi can sniff the raw bytes." },
+          { text: "Body: pass=12345      # Stolen in transit!", note: "The attacker reads '12345' in plain text right off the network." },
+          { text: "POST /login (HTTPS over TLS 1.3)", note: "HTTPS wraps HTTP inside a TLS encrypted tunnel." },
+          { text: "TLS Handshake: Verify Server Certificate ✓", note: "Browser verifies the Certificate Authority signature and padlock identity." },
+          { text: "Encrypted Wire: x9#K@m!2fP... (Unreadable!)", note: "Attacker sees scrambled ciphertext and cannot read your password." },
+          { text: "// Note: HTTPS does NOT stop SQLi or XSS!", note: "Once decrypted at the server, malicious SQL or JS still reaches buggy app code!" }
+        ],
+        steps: [
+          { codeLine: 0, note: "Step 1 (HTTP): Browser sends an open envelope over public Wi-Fi." },
+          { codeLine: 1, note: "Step 2 (HTTP): Attacker peeks with a magnifying glass: 'Yoink! 12345!' Server is shocked!" },
+          { codeLine: 3, note: "Step 3 (HTTPS): Browser verifies the Server's TLS Certificate and locks the envelope!" },
+          { codeLine: 4, note: "Step 4 (HTTPS): Attacker tries to read 'x9#K@!' and gets dizzy. Server receives it safely!" },
+          { codeLine: 5, note: "Key Rule: HTTPS protects data in transit—it does NOT stop SQL Injection or XSS!" }
+        ],
+        buildScene() {
+          return `
+            <svg class="stage-svg" viewBox="0 0 760 285">
+              ${SVG_DEFS}
+              <rect x="16" y="10" width="110" height="24" rx="8" fill="#ffe4e6" stroke="#fda4af"/>
+              <text x="71" y="26" text-anchor="middle" font-size="11.5" font-weight="800" fill="#be123c">HTTP - Open</text>
+              <path d="M 185 68 Q 290 42 385 68" fill="none" stroke="#f87171" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arrRed)"/>
+              <path d="M 465 68 Q 535 55 595 68" fill="none" stroke="#f87171" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arrRed)"/>
+              ${miniLaptop(65, 34, 0.72, "happy", "")}
+              ${miniNinja(395, 32, 0.82, "evil", "")}
+              ${miniServer(590, 22, 0.74, "shocked", "")}
+              <g id="l2TopEnv" transform="translate(275, 55)">
+                ${miniEnvelope(0, 0, "#fef3c7", false)}
+                <rect x="-28" y="-32" width="56" height="18" rx="5" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+                <text x="0" y="-20" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">pass:12345</text>
+              </g>
+              <g id="l2TopBubble" transform="translate(465, 10)">
+                <rect x="0" y="0" width="96" height="28" rx="8" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+                <text x="48" y="18" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">Yoink! 12345</text>
+              </g>
+
+              <line x1="20" y1="142" x2="740" y2="142" stroke="#cbd5e1" stroke-dasharray="6 6" stroke-width="1.5"/>
+
+              <rect x="16" y="152" width="124" height="24" rx="8" fill="#dcfce7" stroke="#86efac"/>
+              <text x="78" y="168" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">HTTPS - Locked</text>
+              <path d="M 185 215 Q 290 190 385 215" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arrGreen)"/>
+              <path d="M 465 215 Q 535 200 595 215" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arrGreen)"/>
+              ${miniLaptop(65, 180, 0.72, "excited", "")}
+              ${miniNinja(395, 178, 0.82, "dizzy", "")}
+              ${miniServer(590, 168, 0.74, "happy", "")}
+              <g id="l2BotEnv" transform="translate(275, 202)">
+                ${miniEnvelope(0, 0, "#dcfce7", true)}
+                <rect x="-24" y="20" width="48" height="16" rx="5" fill="#10b981" stroke="#1e293b" stroke-width="1.3"/>
+                <text x="0" y="31" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">Cert ✓</text>
+              </g>
+              <g id="l2BotBubble" transform="translate(465, 154)">
+                <rect x="0" y="0" width="102" height="28" rx="8" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+                <text x="51" y="18" text-anchor="middle" font-size="10.5" font-weight="800" fill="#166534">??? x9#K@!</text>
+              </g>
+            </svg>`;
+        },
+        onStep(stepIdx) {
+          const topX = [215, 340, 340, 340, 340][stepIdx];
+          const botX = [215, 215, 275, 355, 535][stepIdx];
+          document.getElementById("l2TopEnv").setAttribute("transform", `translate(${topX}, 55)`);
+          document.getElementById("l2BotEnv").setAttribute("transform", `translate(${botX}, 202)`);
+          document.getElementById("l2TopBubble").setAttribute("opacity", stepIdx >= 1 ? "1" : "0.25");
+          document.getElementById("l2BotBubble").setAttribute("opacity", stepIdx >= 3 ? "1" : "0.25");
+        },
+        quiz: {
+          q: "A website uses HTTPS with a valid TLS certificate. Does HTTPS protect the website from SQL Injection or XSS attacks?",
+          opts: [
+            "Yes, TLS deletes SQL Injection payloads automatically",
+            "No—HTTPS only encrypts data in transit; buggy server code can still be exploited",
+            "Yes, because certificates scan JavaScript",
+            "Only if using GET requests"
+          ],
+          ans: 1,
+          exp: "HTTPS protects data while traveling across the network. Once the server decrypts the request, vulnerable PHP/SQL/JS code can still suffer SQL Injection or XSS!"
+        }
+      },
+
+      {
+        id: 3,
+        sidebarTitle: "Server vs Web Server",
+        heading: "3. Server vs Web Server",
+        story: "A big office building with many services inside, but only one desk speaks HTTP! A Server is the whole machine; a Web Server is the program handling HTTP.",
+        storyIcon: `<svg width="28" height="28" viewBox="0 0 32 32"><rect x="7" y="4" width="18" height="24" rx="3" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/><line x1="11" y1="10" x2="21" y2="10" stroke="#334155" stroke-width="2"/><line x1="11" y1="16" x2="21" y2="16" stroke="#334155" stroke-width="2"/></svg>`,
+        codeFile: "server-ports.txt",
+        trySub: "Test Server Ports",
+        code: [
+          { text: "// Server = Whole Machine (203.0.113.10)", note: "One server computer can host multiple different network programs." },
+          { text: ":80 / :443 -> Web Server (Apache/Nginx)", note: "ONLY the Web Server program speaks HTTP/HTTPS!" },
+          { text: "HTTP/1.1 200 OK  Content-Type: text/html", note: "When HTTP arrives at port 80/443, the Web Server replies 200 OK." },
+          { text: ":25 -> Mail Server (SMTP) | :21 -> FTP", note: "Mail and File services live on their own ports and speak their own protocols." },
+          { text: ":3306 -> MySQL Database Service", note: "Database servers speak SQL protocol—sending HTTP to :3306 fails!" }
+        ],
+        steps: [
+          { codeLine: 0, note: "Step 1: 'THE SERVER' is the entire computer/building hosting multiple service programs." },
+          { codeLine: 1, note: "Step 2: Browser sends GET /index.html toward Port 80/443 (the Web Server floor)." },
+          { codeLine: 2, note: "Step 3: Web Server accepts HTTP ('I speak HTTP!'), and returns 200 OK!" },
+          { codeLine: 3, note: "Step 4: Meanwhile, Mail (:25) and File (:21) services handle non-HTTP tasks." },
+          { codeLine: 4, note: "Step 5: MySQL (:3306) is a Database service—NOT a web server!" }
+        ],
+        buildScene() {
+          return `
+            <svg class="stage-svg" viewBox="0 0 760 285">
+              ${SVG_DEFS}
+              ${miniLaptop(48, 92, 0.95, "happy", "Browser / Client")}
+              <path id="l3Path" class="svg-dash" d="M 192 140 Q 290 92 388 148" fill="none" stroke="#60a5fa" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#arrBlue)"/>
+              <text x="290" y="102" text-anchor="middle" font-size="11.5" font-weight="800" fill="#2563eb">GET /index.html</text>
+              <g id="l3Env" transform="translate(270, 128)">
+                ${miniEnvelope(0, 0, "#fef3c7", false)}
+              </g>
+              <g transform="translate(396, 16)">
+                <rect x="0" y="20" width="330" height="242" rx="14" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.5"/>
+                <rect x="85" y="0" width="160" height="32" rx="8" fill="#fef3c7" stroke="#1e293b" stroke-width="2"/>
+                <text x="165" y="15" text-anchor="middle" font-size="11" font-weight="900" fill="#1e293b">THE SERVER</text>
+                <text x="165" y="26" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">(Computer / Machine)</text>
+                <rect id="l3MailBox" x="12" y="42" width="148" height="58" rx="8" fill="#fff7ed" stroke="#1e293b" stroke-width="1.8"/>
+                <text x="22" y="59" font-size="10.5" font-weight="800" fill="#1e293b">Mail Service (:25)</text>
+                <text x="22" y="75" font-size="9.5" font-weight="700" fill="#64748b">Speaks SMTP</text>
+                <rect id="l3FileBox" x="170" y="42" width="148" height="58" rx="8" fill="#fefce8" stroke="#1e293b" stroke-width="1.8"/>
+                <text x="180" y="59" font-size="10.5" font-weight="800" fill="#1e293b">File Service (:21)</text>
+                <text x="180" y="75" font-size="9.5" font-weight="700" fill="#64748b">Speaks FTP</text>
+                <rect id="l3WebBox" x="12" y="108" width="306" height="72" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4"/>
+                <text x="24" y="127" font-size="11.5" font-weight="900" fill="#1d4ed8">WEB SERVER (HTTP :80 / :443)</text>
+                <text x="24" y="145" font-size="10.5" font-weight="700" fill="#1e293b">Apache / Nginx: "I speak HTTP!"</text>
+                <rect x="230" y="148" width="76" height="22" rx="6" fill="#22c55e"/>
+                <text x="268" y="163" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">200 OK</text>
+                <rect id="l3DbBox" x="12" y="188" width="306" height="62" rx="8" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.8"/>
+                <text x="24" y="210" font-size="10.5" font-weight="800" fill="#1e293b">Database Service (:3306)</text>
+                <text x="24" y="229" font-size="9.5" font-weight="700" fill="#64748b">MySQL — Speaks SQL protocol, NOT HTTP!</text>
+              </g>
+            </svg>`;
+        },
+        onStep(stepIdx) {
+          const ts = [0.1, 0.5, 0.92, 0.92, 0.92][stepIdx];
+          const p = document.getElementById("l3Path");
+          const pt = p.getPointAtLength(p.getTotalLength() * ts);
+          document.getElementById("l3Env").setAttribute("transform", `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+          document.getElementById("l3WebBox").setAttribute("fill", stepIdx === 1 || stepIdx === 2 ? "#bbf7d0" : "#dbeafe");
+          document.getElementById("l3MailBox").setAttribute("fill", stepIdx === 3 ? "#fde68a" : "#fff7ed");
+          document.getElementById("l3FileBox").setAttribute("fill", stepIdx === 3 ? "#fde68a" : "#fefce8");
+          document.getElementById("l3DbBox").setAttribute("fill", stepIdx === 4 ? "#fecaca" : "#f1f5f9");
+        },
+        quiz: {
+          q: "What is the exact difference between a 'Server' and a 'Web Server'?",
+          opts: [
+            "They are identical",
+            "A Server is the machine (or service provider); a Web Server is software like Apache/Nginx that speaks HTTP",
+            "A Web Server is the hardware box and MySQL is a browser",
+            "Only one program can ever run on a server"
+          ],
+          ans: 1,
+          exp: "A server machine can host many services (mail, database, SSH), while the web server is specifically the HTTP-speaking program on ports 80/443."
+        }
+      },
+
+      {
+        id: 4,
+        sidebarTitle: "Apache vs Nginx",
+        heading: "4. Apache vs Nginx",
+        story: "One dedicated waiter per table vs. a fast barista serving everyone at once! Apache uses worker processes/threads (and .htaccess), while Nginx uses an asynchronous event loop.",
+        storyIcon: `<svg width="28" height="28" viewBox="0 0 32 32"><path d="M20 4C25 9 24 19 13 27C9 21 10 11 20 4Z" fill="#fb7185" stroke="#1e293b" stroke-width="2"/></svg>`,
+        codeFile: "apache-vs-nginx.conf",
+        trySub: "Stress Test (Benchmark)",
+        code: [
+          { text: "# Apache (.htaccess) — Process/Thread per request", note: "Each worker handles one connection at a time; uses more RAM under heavy load." },
+          { text: "RewriteRule ^(.*)$ index.php [L]", note: "Apache reads per-folder .htaccess rules and can run PHP via mod_php." },
+          { text: "# Nginx (nginx.conf) — Single Event Loop", note: "Handles thousands of concurrent connections asynchronously with tiny RAM!" },
+          { text: "location /static/ { root /var/www; }", note: "Nginx serves static files (images, CSS, JS) blazingly fast." },
+          { text: "location ~ \\.php$ { fastcgi_pass php-fpm; }", note: "For PHP, Nginx acts as a reverse proxy forwarding to PHP-FPM." }
+        ],
+        steps: [
+          { codeLine: 0, note: "Step 1 (Apache): Requests arrive; Apache assigns Worker Thread 1, 2, 3 to each request." },
+          { codeLine: 1, note: "Step 2 (Apache): Req 4 has to wait if workers are busy! Supports .htaccess & mod_php." },
+          { codeLine: 2, note: "Step 3 (Nginx): Nginx's single Event Loop juggles thousands of requests without blocking!" },
+          { codeLine: 3, note: "Step 4 (Nginx): Static assets (CSS/images) go straight out super fast." },
+          { codeLine: 4, note: "Step 5 (Nginx): Dynamic PHP requests are reverse-proxied to PHP-FPM!" }
+        ],
+        buildScene() {
+          return `
+            <svg class="stage-svg" viewBox="0 0 760 285">
+              ${SVG_DEFS}
+              <rect x="38" y="10" width="290" height="26" rx="10" fill="#ffedd5" stroke="#fdba74"/>
+              <text x="183" y="27" text-anchor="middle" font-size="12" font-weight="800" fill="#9a3412">Apache — Thread / Process Model</text>
+              ${miniApache(24, 96, 1, "Apache")}
+              <rect x="96" y="114" width="26" height="18" rx="4" fill="#fef3c7" stroke="#1e293b" stroke-width="1.5"/>
+              <rect x="128" y="114" width="26" height="18" rx="4" fill="#fef3c7" stroke="#1e293b" stroke-width="1.5"/>
+              <rect x="160" y="114" width="26" height="18" rx="4" fill="#fef3c7" stroke="#1e293b" stroke-width="1.5"/>
+              <text x="141" y="144" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">Req 1  Req 2  Req 3</text>
+              <g>
+                <rect x="218" y="64" width="110" height="32" rx="7" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.7"/>
+                <text x="273" y="84" text-anchor="middle" font-size="10" font-weight="800" fill="#1e293b">Worker 1 -> Req 1</text>
+                <rect x="218" y="108" width="110" height="32" rx="7" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.7"/>
+                <text x="273" y="128" text-anchor="middle" font-size="10" font-weight="800" fill="#1e293b">Worker 2 -> Req 2</text>
+                <rect x="218" y="152" width="110" height="32" rx="7" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.7"/>
+                <text x="273" y="172" text-anchor="middle" font-size="10" font-weight="800" fill="#1e293b">Worker 3 -> Req 3</text>
+                <rect id="l4WaitBox" x="218" y="196" width="110" height="30" rx="7" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1.7"/>
+                <text x="273" y="215" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">Req 4 Waiting!</text>
+              </g>
+              <text x="183" y="256" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">mod_php • Reads .htaccess</text>
+              <line x1="378" y1="18" x2="378" y2="268" stroke="#cbd5e1" stroke-dasharray="6 6" stroke-width="1.8"/>
+              <text x="378" y="148" text-anchor="middle" font-size="15" font-weight="900" fill="#64748b">VS</text>
+              <rect x="422" y="10" width="290" height="26" rx="10" fill="#dcfce7" stroke="#86efac"/>
+              <text x="567" y="27" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">Nginx — Event-Driven Loop</text>
+              ${miniNginx(402, 96, 1, "Nginx")}
+              <g transform="translate(546, 134)">
+                <circle cx="0" cy="0" r="46" fill="none" stroke="#4ade80" stroke-width="5" stroke-dasharray="22 8" class="svg-spin"/>
+                <text x="0" y="-4" text-anchor="middle" font-size="11.5" font-weight="900" fill="#166534">Event</text>
+                <text x="0" y="11" text-anchor="middle" font-size="11.5" font-weight="900" fill="#166534">Loop</text>
+              </g>
+              <path d="M 598 118 L 638 92" fill="none" stroke="#4ade80" stroke-width="2.6" marker-end="url(#arrGreen)"/>
+              <rect x="642" y="68" width="96" height="40" rx="8" fill="#fef9c3" stroke="#1e293b" stroke-width="1.7"/>
+              <text x="690" y="92" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">Static Files</text>
+              <path d="M 598 152 L 638 178" fill="none" stroke="#60a5fa" stroke-width="2.6" marker-end="url(#arrBlue)"/>
+              <rect x="642" y="162" width="96" height="40" rx="8" fill="#dbeafe" stroke="#1e293b" stroke-width="1.7"/>
+              <text x="690" y="186" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">PHP-FPM</text>
+              <text x="567" y="256" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">Async Loop • Reverse Proxy</text>
+            </svg>`;
+        },
+        onStep(stepIdx) {
+          document.getElementById("l4WaitBox").setAttribute("opacity", stepIdx === 1 ? "1" : "0.45");
+        },
+        quiz: {
+          q: "Why does Nginx use much less RAM than Apache under thousands of simultaneous connections?",
+          opts: [
+            "Nginx deletes incoming requests",
+            "Nginx uses a single non-blocking event loop instead of spawning one thread/process per connection",
+            "Nginx runs PHP inside the browser",
+            "Nginx only serves MySQL tables"
+          ],
+          ans: 1,
+          exp: "Nginx uses an asynchronous event-driven loop to multiplex thousands of connections efficiently, and proxies PHP requests to PHP-FPM."
+        }
+      },
+
+      {
+        id: 5,
+        sidebarTitle: "PHP Execution",
+        heading: "5. How a PHP File Is Executed",
+        story: "A waiter sends your order to the kitchen—you get the cooked meal, never the recipe! The PHP engine runs on the server and sends ONLY pure HTML to the browser.",
+        storyIcon: `<svg width="28" height="28" viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" fill="#93c5fd" stroke="#1e293b" stroke-width="2"/><circle cx="12" cy="15" r="1.6" fill="#1e293b"/><circle cx="20" cy="15" r="1.6" fill="#1e293b"/></svg>`,
+        codeFile: "hi.php",
+        trySub: "Inspect Output",
+        code: [
+          { text: "<?php", note: "Browser requests /hi.php; Apache forwards it to the PHP Engine." },
+          { text: "$name = \"Sam\";", note: "PHP compiles and executes line 2 on the server (sets variable $name)." },
+          { text: "// $db->query(...) if data is needed", note: "If dynamic data is needed, PHP queries MySQL directly." },
+          { text: "echo \"<h1>Hi, $name!</h1>\";", note: "PHP prints HTML output. The server sends ONLY '<h1>Hi, Sam!</h1>'!" },
+          { text: "?>", note: "PHP finishes! The browser NEVER receives <?php ?> source code." }
+        ],
+        steps: [
+          { codeLine: 0, note: "1. Browser sends GET /hi.php to Apache Web Server." },
+          { codeLine: 1, note: "2. Apache sees .php and hands the file to the PHP Engine to compile & run." },
+          { codeLine: 2, note: "3. PHP optionally queries MySQL if database rows are needed." },
+          { codeLine: 3, note: "4. PHP generates pure HTML ('<h1>Hi, Sam!</h1>') and returns it through Apache." },
+          { codeLine: 4, note: "5. Browser renders HTML! Notice: No <?php ?> tags ever reach the browser!" }
+        ],
+        buildScene() {
+          return `
+            <svg class="stage-svg" viewBox="0 0 760 280">
+              ${SVG_DEFS}
+              ${miniLaptop(42, 86, 0.9, "happy", "Browser")}
+              ${miniApache(275, 92, 0.95, "Apache")}
+              ${miniPhp(448, 88, 0.95, "PHP Engine")}
+              ${miniMysql(632, 90, 0.95, "MySQL")}
+              <path class="svg-dash" d="M 168 110 Q 222 72 276 112" fill="none" stroke="#60a5fa" stroke-width="2.8" stroke-dasharray="7 5" marker-end="url(#arrBlue)"/>
+              <text x="222" y="74" text-anchor="middle" font-size="11" font-weight="800" fill="#2563eb">1. GET /hi.php</text>
+              <path d="M 336 130 L 434 130" fill="none" stroke="#64748b" stroke-width="2.6" marker-end="url(#arrGray)"/>
+              <text x="385" y="120" text-anchor="middle" font-size="10.5" font-weight="800" fill="#475569">2. Runs file</text>
+              <path class="svg-dash" d="M 530 130 L 622 130" fill="none" stroke="#8b5cf6" stroke-width="2.4" stroke-dasharray="5 5"/>
+              <text x="576" y="118" text-anchor="middle" font-size="10" font-weight="800" fill="#6d28d9">3. Query (if needed)</text>
+              <path class="svg-dash" d="M 276 168 Q 222 208 172 170" fill="none" stroke="#4ade80" stroke-width="2.8" stroke-dasharray="7 5" marker-end="url(#arrGreen)"/>
+              <text x="222" y="214" text-anchor="middle" font-size="11" font-weight="800" fill="#16a34a">4. Pure HTML Only!</text>
+              <rect x="176" y="132" width="96" height="22" rx="7" fill="#ffe4e6" stroke="#fda4af"/>
+              <text x="224" y="147" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">No &lt;?php ?&gt; sent!</text>
+              <circle id="l5Dot" cx="168" cy="110" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="2"/>
+            </svg>`;
+        },
+        onStep(stepIdx) {
+          const coords = [[210, 92], [385, 130], [576, 130], [224, 188], [168, 165]][stepIdx];
+          document.getElementById("l5Dot").setAttribute("cx", String(coords[0]));
+          document.getElementById("l5Dot").setAttribute("cy", String(coords[1]));
+        },
+        quiz: {
+          q: "When you right-click 'View Page Source' in your browser on a .php webpage, why don't you see any PHP tags?",
+          opts: [
+            "The browser hides PHP tags with CSS",
+            "PHP executes strictly on the server and only sends the generated HTML output to the browser",
+            "Apache converts PHP into SQL tables",
+            "HTTPS deletes PHP code"
+          ],
+          ans: 1,
+          exp: "PHP runs on the server inside the PHP Engine. Only the resulting HTML/text output is placed inside the HTTP response!"
+        }
+      },
+
+      {
+        id: 6,
+        sidebarTitle: "Superglobals",
+        heading: "6. PHP Superglobals",
+        story: "A giant sorting desk with special labeled drawers for every piece of incoming mail! Warning: client-supplied drawers ($_GET, $_POST, $_COOKIE, $_FILES) are untrusted.",
+        storyIcon: `<svg width="28" height="28" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" fill="#bae6fd" stroke="#1e293b" stroke-width="2"/><path d="M5 16h22M16 5a14 14 0 0 1 0 22M16 5a14 14 0 0 0 0 22" fill="none" stroke="#0284c7" stroke-width="1.6"/></svg>`,
+        codeFile: "superglobals.php",
+        trySub: "Try Form Upload",
+        code: [
+          { text: "$id   = $_GET[\"id\"];       // URL ?id=42 (Untrusted)", note: "From URL query string. Any user can edit the URL—always validate/escape!" },
+          { text: "$user = $_POST[\"username\"]; // Form body (Untrusted)", note: "From POST request body. Users can forge POST data—never trust blindly!" },
+          { text: "$file = $_FILES[\"avatar\"];  // Upload metadata (Untrusted)", note: "Contains tmp_name, name, size, error. Check MIME/extension & rename safely!" },
+          { text: "$role = $_SESSION[\"role\"];  // Server-stored (Trusted!)", note: "Stored on the server! Users only hold the session ID cookie, not the data." },
+          { text: "$ua   = $_SERVER[\"HTTP_USER_AGENT\"]; // + $_COOKIE", note: "Server & HTTP headers. Note: HTTP_* headers & $_COOKIE can be spoofed by clients!" },
+          { text: "// $_REQUEST, $_ENV (depend on php.ini) & $GLOBALS", note: "php.ini request_order controls $_REQUEST; variables_order controls $_ENV. $GLOBALS holds global vars." }
+        ],
+        steps: [
+          { codeLine: 0, note: "Step 1: URL query '?id=42' lands in the $_GET drawer (modifiable by anyone)." },
+          { codeLine: 1, note: "Step 2: Form fields like 'User: Sam' land in the $_POST drawer." },
+          { codeLine: 2, note: "Step 3: Uploaded file 'photo.jpg' goes to $_FILES (enctype='multipart/form-data')." },
+          { codeLine: 3, note: "Step 4: Server-side login state lives safely in $_SESSION (Trusted!)." },
+          { codeLine: 4, note: "Step 5: $_COOKIE & $_SERVER hold browser cookies, IP, headers; $_REQUEST & $_ENV depend on php.ini!" }
+        ],
+        buildScene() {
+          return `
+            <svg class="stage-svg" viewBox="0 0 760 285">
+              ${SVG_DEFS}
+              <rect x="24" y="24" width="240" height="236" rx="14" fill="#f8fafc" stroke="#1e293b" stroke-width="2.2"/>
+              <rect x="34" y="34" width="220" height="24" rx="7" fill="#e2e8f0" stroke="#94a3b8"/>
+              <text x="144" y="50" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">site.dev/form?id=42</text>
+              <rect x="36" y="72" width="216" height="32" rx="7" fill="#fff" stroke="#cbd5e1"/>
+              <text x="46" y="92" font-size="10.5" font-weight="700" fill="#334155">POST User: Sam</text>
+              <rect x="36" y="114" width="216" height="32" rx="7" fill="#fff" stroke="#cbd5e1"/>
+              <text x="46" y="134" font-size="10.5" font-weight="700" fill="#334155">File: photo.jpg</text>
+              <rect x="36" y="156" width="216" height="32" rx="7" fill="#fff" stroke="#cbd5e1"/>
+              <text x="46" y="176" font-size="10.5" font-weight="700" fill="#334155">Cookie: user_id=abc</text>
+              <rect x="36" y="198" width="216" height="32" rx="7" fill="#fff" stroke="#cbd5e1"/>
+              <text x="46" y="218" font-size="10.5" font-weight="700" fill="#334155">IP: 192.168.1.5</text>
+
+              <path d="M 256 46 L 430 46" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrGray)"/>
+              <path d="M 256 88 L 430 80" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrGray)"/>
+              <path d="M 256 130 L 430 114" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrGray)"/>
+              <path d="M 256 172 L 430 148" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrGray)"/>
+              <path d="M 256 214 L 430 216" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrGray)"/>
+
+              ${miniPhp(328, 108, 0.95, "PHP")}
+
+              <g transform="translate(438, 14)">
+                <rect x="0" y="0" width="302" height="258" rx="12" fill="#f5e6c8" stroke="#1e293b" stroke-width="2.2"/>
+                <text x="151" y="20" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e293b">PHP SUPERGLOBALS</text>
+                <rect id="dGet" x="10" y="28" width="282" height="26" rx="5" fill="#fffbeb" stroke="#1e293b" stroke-width="1.4"/>
+                <text x="18" y="45" font-size="10" font-weight="800" fill="#1e293b">$_GET — URL Query (?id=42) [Untrusted]</text>
+                <rect id="dPost" x="10" y="60" width="282" height="26" rx="5" fill="#fffbeb" stroke="#1e293b" stroke-width="1.4"/>
+                <text x="18" y="77" font-size="10" font-weight="800" fill="#1e293b">$_POST — Form Data (Sam) [Untrusted]</text>
+                <rect id="dFiles" x="10" y="92" width="282" height="26" rx="5" fill="#fffbeb" stroke="#1e293b" stroke-width="1.4"/>
+                <text x="18" y="109" font-size="10" font-weight="800" fill="#1e293b">$_FILES — Uploads (photo.jpg) [Untrusted]</text>
+                <rect id="dCookie" x="10" y="124" width="282" height="26" rx="5" fill="#fffbeb" stroke="#1e293b" stroke-width="1.4"/>
+                <text x="18" y="141" font-size="10" font-weight="800" fill="#1e293b">$_COOKIE — Browser Cookies [Untrusted]</text>
+                <rect id="dSession" x="10" y="156" width="282" height="26" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+                <text x="18" y="173" font-size="10" font-weight="800" fill="#166534">$_SESSION — Server Session [Trusted ✓]</text>
+                <rect id="dServer" x="10" y="188" width="282" height="26" rx="5" fill="#e0f2fe" stroke="#1e293b" stroke-width="1.4"/>
+                <text x="18" y="205" font-size="10" font-weight="800" fill="#1e293b">$_SERVER — Request &amp; Server Info</text>
+                <rect id="dEnv" x="10" y="220" width="282" height="26" rx="5" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.4"/>
+                <text x="18" y="237" font-size="9.5" font-weight="800" fill="#1e293b">$_ENV • $_REQUEST • $GLOBALS</text>
+              </g>
+            </svg>`;
+        },
+        onStep(stepIdx) {
+          const ids = ["dGet", "dPost", "dFiles", "dSession", "dCookie"];
+          ids.forEach((id, i) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.setAttribute("stroke-width", i === stepIdx ? "2.8" : "1.4");
+            if (id !== "dSession") el.setAttribute("fill", i === stepIdx ? "#fde047" : "#fffbeb");
+          });
+        },
+        quiz: {
+          q: "Which statement about PHP superglobals is TRUE?",
+          opts: [
+            "$_GET and $_POST are completely safe and cannot be changed by users",
+            "$_FILES holds uploaded file info, while $_REQUEST and $_ENV depend on php.ini settings",
+            "$_COOKIE is stored only inside MySQL",
+            "Users can directly edit $_SESSION values in the browser address bar"
+          ],
+          ans: 1,
+          exp: "Users can modify $_GET, $_POST, $_COOKIE, and $_FILES, so never trust them without validation/escaping. Also, $_REQUEST and $_ENV depend on php.ini settings (request_order / variables_order)."
+        }
+      },
+
+      {
+        id: 7,
+        sidebarTitle: "PHP & MySQL",
+        heading: "7. PHP and the Database",
+        story: "Like sending a clerk to search a giant warehouse filing cabinet and bring back exact rows! Remember: PHP talks to MySQL directly—Apache does NOT.",
+        storyIcon: `<svg width="28" height="28" viewBox="0 0 32 32"><ellipse cx="16" cy="8" rx="9" ry="4" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/><path d="M7 8v15c0 2.2 4 4 9 4s9-1.8 9-4V8" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/></svg>`,
+        codeFile: "db-query.php",
+        trySub: "Query Database",
+        code: [
+          { text: "$db = new mysqli(\"localhost\", \"app\", \"pw\", \"shop\");", note: "1. connect(): PHP opens a connection directly to MySQL (not Apache!)." },
+          { text: "$stmt = $db->prepare(\"SELECT * FROM users WHERE id = ?\");", note: "2. prepare(): Sends the SQL template with a '?' placeholder to MySQL." },
+          { text: "$stmt->bind_param(\"i\", $id); $stmt->execute();", note: "3. execute(): Binds integer $id safely and runs the query." },
+          { text: "$user = $stmt->get_result()->fetch_assoc();", note: "4. fetch(): Grabs matching rows back into PHP! (PDO uses fetch(PDO::FETCH_ASSOC))." },
+          { text: "$stmt->close(); $db->close();", note: "5. close(): Cleanly closes the statement and database connection." }
+        ],
+        steps: [
+          { codeLine: 0, note: "1. connect(): PHP plugs directly into MySQL! (Apache doesn't talk to MySQL!)" },
+          { codeLine: 1, note: "2. prepare(): PHP prepares 'SELECT * FROM users WHERE id = ?' safely." },
+          { codeLine: 2, note: "3. execute(): The query flies to the MySQL filing cabinet." },
+          { codeLine: 3, note: "4. fetch(): MySQL searches its drawers and returns { id: 42, name: 'Sam' }!" },
+          { codeLine: 4, note: "5. close(): PHP closes the connection. (MySQLi = MySQL only; PDO = many DBs!)" }
+        ],
+        buildScene() {
+          return `
+            <svg class="stage-svg" viewBox="0 0 760 280">
+              ${SVG_DEFS}
+              ${miniApache(24, 18, 0.72, "")}
+              <rect x="92" y="22" width="176" height="32" rx="8" fill="#ffe4e6" stroke="#fda4af"/>
+              <text x="180" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#be123c">Apache doesn't talk to MySQL! ✗</text>
+              ${miniPhp(156, 108, 1.05, "PHP Engine (MySQLi / PDO)")}
+              ${miniMysql(562, 104, 1.05, "MySQL Database")}
+              <path class="svg-dash" d="M 248 135 Q 400 76 544 134" fill="none" stroke="#60a5fa" stroke-width="2.8" stroke-dasharray="7 5" marker-end="url(#arrBlue)"/>
+              <path class="svg-dash" d="M 544 176 Q 400 226 248 176" fill="none" stroke="#4ade80" stroke-width="2.8" stroke-dasharray="7 5" marker-end="url(#arrGreen)"/>
+              <rect x="310" y="54" width="180" height="32" rx="8" fill="#fef3c7" stroke="#1e293b" stroke-width="1.6"/>
+              <text x="400" y="74" text-anchor="middle" font-size="10" font-weight="800" fill="#1e293b">2. prepare() -> 3. execute()</text>
+              <rect x="310" y="198" width="180" height="32" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+              <text x="400" y="218" text-anchor="middle" font-size="10" font-weight="800" fill="#166534">4. fetch() -> { id:42, Sam }</text>
+              <rect x="520" y="14" width="222" height="58" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+              <text x="532" y="33" font-size="10.5" font-weight="800" fill="#1e293b">MySQLi vs PDO</text>
+              <text x="532" y="48" font-size="9.5" font-weight="600" fill="#475569">• MySQLi: MySQL databases only</text>
+              <text x="532" y="62" font-size="9.5" font-weight="600" fill="#475569">• PDO: 12+ DBs (MySQL, Postgres...)</text>
+              <circle id="l7Dot" cx="250" cy="135" r="8" fill="#8b5cf6" stroke="#1e293b" stroke-width="2"/>
+            </svg>`;
+        },
+        onStep(stepIdx) {
+          const pts = [[255, 138], [340, 102], [490, 114], [380, 198], [255, 174]][stepIdx];
+          document.getElementById("l7Dot").setAttribute("cx", String(pts[0]));
+          document.getElementById("l7Dot").setAttribute("cy", String(pts[1]));
+        },
+        quiz: {
+          q: "Which program actually opens a database connection and runs SQL queries against MySQL?",
+          opts: [
+            "The user's Browser directly",
+            "Apache / Nginx web server",
+            "PHP (using MySQLi or PDO)",
+            "DNS Lookup"
+          ],
+          ans: 2,
+          exp: "PHP connects to MySQL using MySQLi or PDO (connect -> prepare -> execute -> fetch -> close). Apache/Nginx just serve HTTP and pass PHP scripts to the PHP engine."
+        }
+      },
+
+      {
+        id: 8,
+        sidebarTitle: "Cookies & Sessions",
+        heading: "8. Cookies and Sessions",
+        story: "Receiving a VIP membership card! HTTP is stateless (forgets every request), so the server hands you a Session ID cookie and recognizes you on every return visit.",
+        storyIcon: `<svg width="28" height="28" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" fill="#fcd34d" stroke="#92400e" stroke-width="2"/><circle cx="12" cy="13" r="1.8" fill="#78350f"/><circle cx="19" cy="18" r="2" fill="#78350f"/><circle cx="20" cy="11" r="1.5" fill="#78350f"/></svg>`,
+        codeFile: "session.php",
+        trySub: "Inspect Cookies",
+        code: [
+          { text: "session_start();", note: "Starts or resumes a server-side session using the PHPSESSID cookie." },
+          { text: "session_regenerate_id(true);", note: "Refreshes Session ID right after login to stop session fixation attacks!" },
+          { text: "$_SESSION[\"user_id\"] = 42;", note: "Stores user data safely on the server; the browser only keeps the random ID." },
+          { text: "setcookie(\"PHPSESSID\", $id, [\"httponly\" => true,", note: "HttpOnly hides the cookie from JavaScript (document.cookie) against XSS!" },
+          { text: "  \"secure\" => true, \"samesite\" => \"Strict\"]);", note: "Secure = HTTPS only! SameSite = Strict/Lax blocks cross-site CSRF!" }
+        ],
+        steps: [
+          { codeLine: 0, note: "1st Visit: Browser logs in (POST /login) and calls session_start()." },
+          { codeLine: 1, note: "Login Security: session_regenerate_id(true) issues a brand-new Session ID!" },
+          { codeLine: 2, note: "Server hands Browser a golden VIP Membership Card: PHPSESSID=abc123xyz." },
+          { codeLine: 3, note: "Return Visit: Browser automatically attaches the Cookie; HttpOnly hides it from JS!" },
+          { codeLine: 4, note: "Secure (HTTPS only) + SameSite=Strict protects the session—PHP welcomes Sam back!" }
+        ],
+        buildScene() {
+          return `
+            <svg class="stage-svg" viewBox="0 0 760 285">
+              ${SVG_DEFS}
+              <text x="160" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">1st Visit: Getting the Membership Card</text>
+              ${miniLaptop(60, 32, 0.72, "happy", "")}
+              ${miniPhp(560, 40, 0.88, "")}
+              <path class="svg-dash" d="M 180 74 L 460 74" fill="none" stroke="#64748b" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#arrGray)"/>
+              <text x="320" y="65" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">POST /login (Who am I?)</text>
+              <g id="l8Card" transform="translate(450, 56)">
+                <rect x="0" y="0" width="110" height="52" rx="8" fill="#fde047" stroke="#1e293b" stroke-width="2"/>
+                <text x="55" y="21" text-anchor="middle" font-size="10" font-weight="900" fill="#1e293b">PHPSESSID</text>
+                <text x="55" y="37" text-anchor="middle" font-size="9.5" font-weight="800" fill="#78350f">=abc123xyz</text>
+              </g>
+              <line x1="20" y1="140" x2="740" y2="140" stroke="#cbd5e1" stroke-dasharray="6 6" stroke-width="1.5"/>
+              <text x="165" y="164" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">Return Visit: Recognized Automatically!</text>
+              ${miniLaptop(60, 174, 0.72, "excited", "")}
+              ${miniPhp(560, 180, 0.88, "")}
+              <path class="svg-dash" d="M 180 220 L 295 220" fill="none" stroke="#4ade80" stroke-width="2.6" stroke-dasharray="6 5" marker-end="url(#arrGreen)"/>
+              <text x="235" y="244" text-anchor="middle" font-size="10" font-weight="800" fill="#166534">Cookie: PHPSESSID</text>
+              <rect x="305" y="172" width="114" height="36" rx="7" fill="#fffbeb" stroke="#1e293b" stroke-width="1.4"/>
+              <text x="362" y="188" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e293b">HttpOnly</text>
+              <text x="362" y="201" text-anchor="middle" font-size="8.2" font-weight="600" fill="#64748b">JS can't steal it!</text>
+              <rect x="428" y="172" width="114" height="36" rx="7" fill="#fffbeb" stroke="#1e293b" stroke-width="1.4"/>
+              <text x="485" y="188" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e293b">Secure</text>
+              <text x="485" y="201" text-anchor="middle" font-size="8.2" font-weight="600" fill="#64748b">HTTPS only!</text>
+              <rect x="305" y="216" width="114" height="36" rx="7" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.4"/>
+              <text x="362" y="232" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e293b">SameSite</text>
+              <text x="362" y="245" text-anchor="middle" font-size="8.2" font-weight="600" fill="#64748b">Blocks CSRF!</text>
+              <rect x="428" y="216" width="114" height="36" rx="7" fill="#e0f2fe" stroke="#1e293b" stroke-width="1.4"/>
+              <text x="485" y="232" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1e293b">session_regenerate_id()</text>
+              <text x="485" y="245" text-anchor="middle" font-size="8.2" font-weight="600" fill="#64748b">Fresh ID on login</text>
+            </svg>`;
+        },
+        onStep(stepIdx) {
+          const xs = [450, 450, 210, 210, 210][stepIdx];
+          document.getElementById("l8Card").setAttribute("transform", `translate(${xs}, 56)`);
+        },
+        quiz: {
+          q: "Why should you set the 'HttpOnly' flag on a session cookie and call session_regenerate_id(true) after login?",
+          opts: [
+            "HttpOnly deletes the cookie after 1 second",
+            "HttpOnly stops JavaScript from reading the cookie (XSS defense), and regenerating the ID prevents session fixation",
+            "They encrypt passwords in MySQL",
+            "They replace HTTPS"
+          ],
+          ans: 1,
+          exp: "HttpOnly keeps session cookies invisible to document.cookie, and session_regenerate_id(true) rotates the ID on login so an attacker's pre-planted session ID becomes useless."
+        }
+      },
+
+      {
+        id: 9,
+        sidebarTitle: "Passwords",
+        heading: "9. Passwords",
+        story: "Feeding a secret word into a one-way blending machine—it cannot be un-blended! Hashing is one-way (unlike encryption), and password_hash() adds a random salt automatically.",
+        storyIcon: `<svg width="28" height="28" viewBox="0 0 32 32"><circle cx="11" cy="16" r="5" fill="#fbbf24" stroke="#1e293b" stroke-width="2"/><path d="M16 16h11v4h-4v-4" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+        codeFile: "passwords.php",
+        trySub: "Hash a Password",
+        code: [
+          { text: "// Register: Hash password with automatic random salt", note: "NEVER store plaintext passwords or weak MD5/SHA1 hashes!" },
+          { text: "$hash = password_hash($password, PASSWORD_BCRYPT);", note: "Blends password + random salt into a one-way bcrypt hash ($2y$10$...)." },
+          { text: "// Hashing != Encryption: You CANNOT decrypt a hash!", note: "Encryption can be reversed with a key; hashing is a one-way street." },
+          { text: "// Login: Check entered password against stored hash", note: "At login, PHP re-hashes the guess with the salt embedded in $hash." },
+          { text: "if (password_verify($password, $hash)) { /* OK! */ }", note: "password_verify() safely compares in constant time and returns true/false." }
+        ],
+        steps: [
+          { codeLine: 0, note: "Step 1: User enters plaintext 'secret123' during registration." },
+          { codeLine: 1, note: "Step 2: Random Salt + password enter the Hashing Machine (password_hash())." },
+          { codeLine: 2, note: "Step 3: ONE-WAY STREET! A hash like '$2y$10$xyz872kL...' pops out—irreversible!" },
+          { codeLine: 3, note: "Step 4: Even if an attacker steals the database, they can't reverse the hash." },
+          { codeLine: 4, note: "Step 5: On login, PHP uses password_verify($password, $hash) -> Match ✓!" }
+        ],
+        buildScene() {
+          return `
+            <svg class="stage-svg" viewBox="0 0 760 280">
+              ${SVG_DEFS}
+              <rect id="l9Plain" x="28" y="64" width="118" height="44" rx="8" fill="#fef3c7" stroke="#1e293b" stroke-width="2"/>
+              <text x="87" y="83" text-anchor="middle" font-size="10" font-weight="800" fill="#1e293b">Plaintext:</text>
+              <text x="87" y="99" text-anchor="middle" font-size="10.5" font-weight="900" fill="#b45309">"secret123"</text>
+              <path d="M 152 86 L 200 108" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrGray)"/>
+              <g transform="translate(278, 16)">
+                <rect x="0" y="14" width="32" height="36" rx="6" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+                <rect x="4" y="6" width="24" height="8" rx="3" fill="#94a3b8" stroke="#1e293b" stroke-width="1.8"/>
+                <text x="42" y="24" font-size="11" font-weight="900" fill="#1e293b">SALT</text>
+                <text x="42" y="38" font-size="9" font-weight="700" fill="#475569">(+ Random Salt)</text>
+              </g>
+              <g transform="translate(204, 84)">
+                <rect x="0" y="16" width="150" height="106" rx="14" fill="#cbd5e1" stroke="#1e293b" stroke-width="2.5"/>
+                <circle class="svg-spin" cx="54" cy="68" r="24" fill="#94a3b8" stroke="#1e293b" stroke-width="2.2" stroke-dasharray="10 6"/>
+                <circle cx="54" cy="68" r="8" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+                <circle class="svg-spin" cx="104" cy="58" r="16" fill="#cbd5e1" stroke="#1e293b" stroke-width="2" stroke-dasharray="7 5"/>
+                <text x="75" y="140" text-anchor="middle" font-size="11" font-weight="900" fill="currentColor">HASHING MACHINE</text>
+                <text x="75" y="155" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">password_hash()</text>
+              </g>
+              <rect x="370" y="106" width="94" height="44" rx="7" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+              <text x="417" y="124" text-anchor="middle" font-size="9.5" font-weight="900" fill="#1e293b">ONE-WAY</text>
+              <text x="417" y="138" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">(Irreversible!)</text>
+              <rect id="l9Hash" x="476" y="130" width="124" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+              <text x="538" y="150" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">Hash:</text>
+              <text x="538" y="166" text-anchor="middle" font-size="9.5" font-weight="900" fill="#1e293b">$2y$10$xyz872kL...</text>
+              <rect x="442" y="16" width="212" height="62" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+              <text x="454" y="34" font-size="10.5" font-weight="800" fill="#1e293b">Hashing vs. Encryption:</text>
+              <text x="454" y="50" font-size="9.5" font-weight="700" fill="#475569">✓ Encryption can be decrypted.</text>
+              <text x="454" y="65" font-size="9.5" font-weight="700" fill="#be123c">✗ Hashing CANNOT be reversed!</text>
+              ${miniPhp(616, 86, 0.9, "password_verify() ✓")}
+              ${miniNinja(640, 178, 0.85, "dizzy", "Can't reverse!")}
+            </svg>`;
+        },
+        onStep(stepIdx) {
+          document.getElementById("l9Plain").setAttribute("opacity", stepIdx === 0 ? "1" : "0.65");
+          document.getElementById("l9Hash").setAttribute("fill", stepIdx >= 2 ? "#bbf7d0" : "#f1f5f9");
+        },
+        quiz: {
+          q: "What is the key difference between password hashing (password_hash) and encryption?",
+          opts: [
+            "Encryption is irreversible, while hashing can be decrypted",
+            "Hashing is one-way (cannot be un-hashed) and uses a random salt; encryption can be decrypted with a key",
+            "They are identical",
+            "password_hash() stores the password in plain text inside cookies"
+          ],
+          ans: 1,
+          exp: "Hashing is strictly one-way! At login, PHP calls password_verify($password, $hash) to check if the entered password produces the same hash."
+        }
+      },
+
+      {
+        id: 10,
+        sidebarTitle: "SQL Injection",
+        heading: "10. SQL Injection",
+        story: "Tricking a door guard into opening up with a fake badge that says 'Open Sesame OR 1=1'! Prepared statements keep SQL code and user data completely separate.",
+        storyIcon: `<svg width="28" height="28" viewBox="0 0 32 32"><rect x="7" y="4" width="18" height="24" rx="2" fill="#b45309" stroke="#1e293b" stroke-width="2"/><circle cx="20" cy="16" r="2" fill="#fde68a"/></svg>`,
+        codeFile: "sqli-fix.php",
+        trySub: "Test \"OR 1=1\"",
+        code: [
+          { text: "// ✗ Vulnerable: Direct String Concatenation", note: "Gluing raw user input directly into SQL lets input change the SQL logic!" },
+          { text: "$sql = \"SELECT * FROM users WHERE name = '$input'\";", note: "If $input is \"' OR 1=1 --\", WHERE becomes ALWAYS TRUE—door flies open!" },
+          { text: "// ✓ Secure: Prepared Statement + bind_param()", note: "Send the SQL structure first with '?' placeholders." },
+          { text: "$stmt = $db->prepare(\"SELECT * FROM users WHERE name = ?\");", note: "MySQL compiles the query plan BEFORE seeing any user input." },
+          { text: "$stmt->bind_param(\"s\", $input); $stmt->execute();", note: "' OR 1=1 -- is treated purely as literal text—the vault door stays shut!" }
+        ],
+        steps: [
+          { codeLine: 0, note: "VULNERABLE: Attacker types malicious input: ' OR 1=1 --" },
+          { codeLine: 1, note: "Direct string concatenation turns SQL into WHERE user = '' OR 1=1 -- -> Door opens!" },
+          { codeLine: 2, note: "SECURE: Now we switch to Prepared Statements (prepare + bind_param)." },
+          { codeLine: 3, note: "PHP sends 'WHERE user = ?' separately from the user's input string." },
+          { codeLine: 4, note: "Door stays closed! MySQL looks for a literal user named \"' OR 1=1 --\" and finds nobody!" }
+        ],
+        buildScene() {
+          return `
+            <svg class="stage-svg" viewBox="0 0 760 285">
+              ${SVG_DEFS}
+              <text x="16" y="22" font-size="11.5" font-weight="900" fill="#dc2626">VULNERABLE: Direct String Concatenation ✗</text>
+              ${miniNinja(20, 32, 0.85, "evil", "")}
+              <rect x="115" y="54" width="128" height="28" rx="6" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+              <text x="179" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">' OR 1=1 --</text>
+              <path d="M 248 68 L 285 68" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrGray)"/>
+              <rect x="292" y="42" width="196" height="52" rx="9" fill="#ffe4e6" stroke="#f43f5e" stroke-width="2"/>
+              <text x="390" y="63" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e293b">SELECT * FROM users</text>
+              <text x="390" y="80" text-anchor="middle" font-size="9.5" font-weight="900" fill="#be123c">WHERE user = '' OR 1=1 --</text>
+              <path d="M 494 68 L 534 68" fill="none" stroke="#f87171" stroke-width="2.2" marker-end="url(#arrRed)"/>
+              <g id="l10OpenDoor" transform="translate(542, 32)">
+                <rect x="0" y="0" width="54" height="72" rx="6" fill="#334155" stroke="#1e293b" stroke-width="2"/>
+                <polygon points="0,0 32,10 32,80 0,72" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+                <rect x="18" y="24" width="34" height="18" rx="4" fill="#22c55e"/>
+                <text x="35" y="37" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">OPEN!</text>
+              </g>
+              ${miniNinja(630, 32, 0.85, "evil", "Access Granted!")}
+              <line x1="20" y1="138" x2="740" y2="138" stroke="#cbd5e1" stroke-dasharray="6 6" stroke-width="1.5"/>
+              <text x="16" y="160" font-size="11.5" font-weight="900" fill="#16a34a">SECURE: Prepared Statement &amp; bind_param() ✓</text>
+              ${miniNinja(20, 172, 0.85, "evil", "")}
+              <rect x="115" y="194" width="128" height="28" rx="6" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+              <text x="179" y="212" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">' OR 1=1 --</text>
+              <path d="M 248 208 L 285 208" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrGray)"/>
+              <rect x="292" y="182" width="160" height="52" rx="9" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+              <text x="372" y="203" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e293b">SELECT * FROM users</text>
+              <text x="372" y="220" text-anchor="middle" font-size="10" font-weight="900" fill="#166534">WHERE user = ?</text>
+              ${miniPhp(448, 172, 0.72, "")}
+              <g id="l10LockedDoor" transform="translate(542, 172)">
+                <rect x="0" y="0" width="54" height="72" rx="7" fill="#cbd5e1" stroke="#1e293b" stroke-width="2.2"/>
+                <circle cx="27" cy="36" r="16" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+                <rect x="20" y="34" width="14" height="11" rx="2" fill="#f59e0b" stroke="#1e293b" stroke-width="1.5"/>
+                <path d="M23 34 V30 A4 4 0 0 1 31 30 V34" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+                <text x="27" y="88" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">Stays Closed!</text>
+              </g>
+              ${miniNinja(630, 172, 0.85, "cry", "Didn't work!")}
+            </svg>`;
+        },
+        onStep(stepIdx) {
+          document.getElementById("l10OpenDoor").setAttribute("opacity", stepIdx <= 1 ? "1" : "0.45");
+          document.getElementById("l10LockedDoor").setAttribute("opacity", stepIdx >= 2 ? "1" : "0.45");
+        },
+        quiz: {
+          q: "Why do prepared statements (prepare() + bind_param()) stop SQL Injection?",
+          opts: [
+            "They remove the SQL database completely",
+            "They separate the SQL code structure ('?') from user data, so input is never executed as SQL commands",
+            "They only allow uppercase letters",
+            "They rely on HTTPS encryption"
+          ],
+          ans: 1,
+          exp: "With prepare() and bind_param(), MySQL compiles the query template first and treats bound values strictly as literal data—never executable SQL!"
+        }
+      },
+
+      {
+        id: 11,
+        sidebarTitle: "XSS",
+        heading: "11. XSS (Cross-Site Scripting)",
+        story: "Sneaking a malicious note onto a bulletin board that runs JavaScript inside victims' browsers! Defend with htmlspecialchars(), textContent, Content Security Policy, and HttpOnly.",
+        storyIcon: `<svg width="28" height="28" viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" fill="#1e293b"/><rect x="9" y="12" width="14" height="6" rx="3" fill="#fde68a"/><rect x="8" y="9" width="16" height="3" fill="#f43f5e"/></svg>`,
+        codeFile: "xss-defense.php",
+        trySub: "Try Injected Script",
+        code: [
+          { text: "// ✗ Vulnerable: echo $_GET[\"name\"];", note: "Raw HTML output lets <script> tags execute inside the victim's browser!" },
+          { text: "// Types: 1. Stored (DB)  2. Reflected (URL)  3. DOM-based (JS)", note: "All 3 inject untrusted script into the browser DOM." },
+          { text: "// ✓ Fix in PHP: HTML-escape all user output!", note: "Converts < and > into harmless &lt; and &gt; text entities." },
+          { text: "echo htmlspecialchars($_GET[\"name\"], ENT_QUOTES, \"UTF-8\");", note: "Browser displays '<script>' as safe visible text instead of running it!" },
+          { text: "// ✓ Fix in JS: element.textContent = input; + CSP + HttpOnly", note: "Never use innerHTML with user input! Add Content-Security-Policy & HttpOnly cookies." }
+        ],
+        steps: [
+          { codeLine: 0, note: "ATTACK: Attacker injects a script payload into a form or URL." },
+          { codeLine: 1, note: "3 XSS types: Stored (saved in DB), Reflected (bounced via URL), DOM-Based (unsafe JS)." },
+          { codeLine: 2, note: "Without escaping, the victim's browser runs the script and steals cookies!" },
+          { codeLine: 3, note: "DEFENSE: PHP uses htmlspecialchars() so tags become harmless literal text." },
+          { codeLine: 4, note: "In JS, always use textContent (not innerHTML), plus CSP headers and HttpOnly!" }
+        ],
+        buildScene() {
+          return `
+            <svg class="stage-svg" viewBox="0 0 760 285">
+              ${SVG_DEFS}
+              <text x="16" y="22" font-size="11.5" font-weight="900" fill="#dc2626">THE ATTACK: Malicious Script Execution ✗</text>
+              ${miniNinja(20, 32, 0.85, "evil", "")}
+              <rect x="110" y="54" width="150" height="28" rx="6" fill="#fff" stroke="#f43f5e" stroke-width="1.6"/>
+              <text x="185" y="72" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">&lt;script&gt;steal()&lt;/script&gt;</text>
+              <rect id="l11Stored" x="282" y="42" width="90" height="52" rx="8" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.5"/>
+              <text x="327" y="64" text-anchor="middle" font-size="10" font-weight="800" fill="#1e293b">1. Stored</text>
+              <text x="327" y="80" text-anchor="middle" font-size="8.5" font-weight="600" fill="#64748b">In Database</text>
+              <rect id="l11Reflected" x="382" y="42" width="90" height="52" rx="8" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.5"/>
+              <text x="427" y="64" text-anchor="middle" font-size="10" font-weight="800" fill="#1e293b">2. Reflected</text>
+              <text x="427" y="80" text-anchor="middle" font-size="8.5" font-weight="600" fill="#64748b">Via URL</text>
+              <rect id="l11Dom" x="482" y="42" width="90" height="52" rx="8" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.5"/>
+              <text x="527" y="64" text-anchor="middle" font-size="10" font-weight="800" fill="#1e293b">3. DOM-Based</text>
+              <text x="527" y="80" text-anchor="middle" font-size="8.5" font-weight="600" fill="#64748b">Client JS</text>
+              ${miniLaptop(600, 26, 0.78, "shocked", "Exploited!")}
+              <line x1="20" y1="138" x2="740" y2="138" stroke="#cbd5e1" stroke-dasharray="6 6" stroke-width="1.5"/>
+              <text x="16" y="160" font-size="11.5" font-weight="900" fill="#16a34a">THE DEFENSE: Escaping &amp; Content Security ✓</text>
+              ${miniNinja(20, 172, 0.85, "cry", "")}
+              <rect x="110" y="194" width="150" height="28" rx="6" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+              <text x="185" y="212" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e293b">&lt;script&gt;steal()&lt;/script&gt;</text>
+              ${miniPhp(282, 168, 0.85, "")}
+              <rect id="l11Def1" x="374" y="166" width="194" height="32" rx="7" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+              <text x="471" y="186" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">htmlspecialchars() &amp; textContent</text>
+              <rect id="l11Def2" x="374" y="206" width="194" height="32" rx="7" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+              <text x="471" y="226" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400e">CSP Header + HttpOnly Cookie</text>
+              ${miniLaptop(600, 166, 0.78, "excited", "Protected ✓")}
+            </svg>`;
+        },
+        onStep(stepIdx) {
+          document.getElementById("l11Stored").setAttribute("fill", stepIdx === 1 ? "#fecaca" : "#f1f5f9");
+          document.getElementById("l11Reflected").setAttribute("fill", stepIdx === 1 ? "#fecaca" : "#f1f5f9");
+          document.getElementById("l11Dom").setAttribute("fill", stepIdx === 1 ? "#fecaca" : "#f1f5f9");
+          document.getElementById("l11Def1").setAttribute("stroke-width", stepIdx === 3 ? "2.8" : "1.5");
+          document.getElementById("l11Def2").setAttribute("stroke-width", stepIdx === 4 ? "2.8" : "1.5");
+        },
+        quiz: {
+          q: "Which combination correctly defends against Cross-Site Scripting (XSS)?",
+          opts: [
+            "Using innerHTML for all user comments",
+            "htmlspecialchars() in PHP, textContent in JavaScript, Content Security Policy (CSP), and HttpOnly cookies",
+            "Turning off HTTPS",
+            "Using GET instead of POST"
+          ],
+          ans: 1,
+          exp: "Always escape HTML output with htmlspecialchars() in PHP, use textContent (not innerHTML) in JS, add a Content Security Policy, and protect cookies with HttpOnly!"
+        }
+      },
+
+      {
+        id: 12,
+        sidebarTitle: "CSRF",
+        heading: "12. CSRF (Cross-Site Request Forgery)",
+        story: "A prankster hiding a forged bank transfer slip inside an unrelated webpage! Because browsers auto-attach cookies, you need secret CSRF tokens and SameSite cookies.",
+        storyIcon: `<svg width="28" height="28" viewBox="0 0 32 32"><rect x="5" y="8" width="22" height="16" rx="3" fill="#fef3c7" stroke="#1e293b" stroke-width="2"/><path d="M5 9l11 8 11-8" fill="none" stroke="#1e293b" stroke-width="2"/></svg>`,
+        codeFile: "csrf-protect.php",
+        trySub: "Inspect Token",
+        code: [
+          { text: "// 1. Create a secret random CSRF token in session", note: "Generated on the server so evil.com can never guess or read it!" },
+          { text: "$_SESSION[\"csrf\"] = bin2hex(random_bytes(32));", note: "Embed this token as a hidden input inside your legitimate HTML form." },
+          { text: "// 2. On POST submit, compare tokens safely:", note: "When a forged request comes from evil.com, it won't know the token!" },
+          { text: "if (!hash_equals($_SESSION[\"csrf\"], $_POST[\"csrf\"])) {", note: "hash_equals() prevents timing attacks when comparing secret tokens." },
+          { text: "  http_response_code(403); die(\"Blocked CSRF!\"); }", note: "Plus set SameSite=Strict/Lax on session cookies so cross-site requests omit cookies!" }
+        ],
+        steps: [
+          { codeLine: 0, note: "ATTACK: User is logged into bank.com (has active cookie) and visits evil.com." },
+          { codeLine: 1, note: "evil.com secretly triggers POST bank.com/transfer—Browser auto-attaches bank.com cookie!" },
+          { codeLine: 2, note: "DEFENSE: bank.com puts a unique secret CSRF token inside its real form." },
+          { codeLine: 3, note: "evil.com tries to forge the request, but doesn't have the secret token (and SameSite blocks the cookie)!" },
+          { codeLine: 4, note: "PHP rejects it with 403 Forbidden! Forged request blocked!" }
+        ],
+        buildScene() {
+          return `
+            <svg class="stage-svg" viewBox="0 0 760 285">
+              ${SVG_DEFS}
+              <text x="16" y="22" font-size="11.5" font-weight="900" fill="#dc2626">THE ATTACK: Forged Request (No Protection) ✗</text>
+              ${miniLaptop(24, 34, 0.72, "happy", "")}
+              <rect x="134" y="48" width="110" height="32" rx="7" fill="#fef3c7" stroke="#1e293b" stroke-width="1.4"/>
+              <text x="189" y="68" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e293b">Has active cookie</text>
+              ${miniNinja(272, 34, 0.8, "evil", "")}
+              <rect x="352" y="46" width="136" height="38" rx="7" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1.5"/>
+              <text x="420" y="63" text-anchor="middle" font-size="9" font-weight="800" fill="#be123c">Hidden POST /transfer</text>
+              <text x="420" y="77" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">+ Browser auto-cookie</text>
+              ${miniPhp(504, 34, 0.82, "")}
+              <rect id="l12AtkBox" x="596" y="46" width="144" height="42" rx="8" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1.6"/>
+              <text x="668" y="64" text-anchor="middle" font-size="9.5" font-weight="900" fill="#be123c">Transfer $1,000!</text>
+              <text x="668" y="79" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">No token + SameSite=None</text>
+              <line x1="20" y1="138" x2="740" y2="138" stroke="#cbd5e1" stroke-dasharray="6 6" stroke-width="1.5"/>
+              <text x="16" y="160" font-size="11.5" font-weight="900" fill="#16a34a">THE DEFENSE: CSRF Token &amp; SameSite=Strict ✓</text>
+              ${miniLaptop(24, 174, 0.72, "excited", "")}
+              <rect x="134" y="188" width="124" height="32" rx="7" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+              <text x="196" y="208" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400e">CSRF Token: x82f...</text>
+              ${miniNinja(272, 172, 0.8, "cry", "")}
+              <rect x="352" y="186" width="136" height="38" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+              <text x="420" y="203" text-anchor="middle" font-size="9" font-weight="800" fill="#1e293b">Missing CSRF Token!</text>
+              <text x="420" y="217" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">SameSite blocked cookie</text>
+              ${miniPhp(504, 174, 0.82, "")}
+              <rect id="l12DefBox" x="596" y="186" width="144" height="42" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+              <text x="668" y="204" text-anchor="middle" font-size="9.5" font-weight="900" fill="#166534">403 Forbidden!</text>
+              <text x="668" y="219" text-anchor="middle" font-size="8.5" font-weight="700" fill="#166534">Request Blocked ✓</text>
+            </svg>`;
+        },
+        onStep(stepIdx) {
+          document.getElementById("l12AtkBox").setAttribute("opacity", stepIdx <= 1 ? "1" : "0.45");
+          document.getElementById("l12DefBox").setAttribute("opacity", stepIdx >= 2 ? "1" : "0.45");
+        },
+        quiz: {
+          q: "How do a secret CSRF token and SameSite=Strict/Lax stop a Cross-Site Request Forgery attack?",
+          opts: [
+            "They prevent evil.com from guessing the form's secret token and stop browsers from sending session cookies on cross-site attacks",
+            "They encrypt HTML tags inside JavaScript",
+            "They change GET into DNS",
+            "They disable all POST forms for everyone"
+          ],
+          ans: 0,
+          exp: "An attacker site cannot read your secret session CSRF token, and SameSite prevents the browser from automatically sending your session cookie along with forged cross-site requests!"
+        }
+      },
+
+      {
+        id: 13,
+        sidebarTitle: "Final Review",
+        heading: "13. Final Review: The Complete Web Journey",
+        story: "The complete journey from a single click to fetching data, securing sessions, and rendering your page: DNS -> HTTPS -> Apache -> PHP -> MySQL -> Session -> Response!",
+        storyIcon: `<svg width="28" height="28" viewBox="0 0 32 32"><path d="M8 6h16v7a8 8 0 0 1-16 0V6z" fill="#fbbf24" stroke="#1e293b" stroke-width="2"/><path d="M16 21v6M11 27h10" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+        codeFile: "full-login-stack.php",
+        trySub: "Open Sandbox",
+        code: [
+          { text: "if (hash_equals($_SESSION[\"csrf\"], $_POST[\"csrf\"])) {", note: "1. CSRF Check: Verify secret form token before trusting the login request." },
+          { text: "  $stmt = $db->prepare(\"SELECT id, hash FROM users WHERE user = ?\");", note: "2. SQLi Defense: Prepared statement safely queries MySQL for the user." },
+          { text: "  $stmt->execute([$user]); $row = $stmt->fetch();", note: "3. Database: PHP fetches the stored bcrypt password hash from MySQL." },
+          { text: "  if ($row && password_verify($pass, $row[\"hash\"])) {", note: "4. Passwords: Verify entered password against the salted bcrypt hash." },
+          { text: "    session_regenerate_id(true); $_SESSION[\"uid\"] = $row[\"id\"];", note: "5. Sessions: Rotate Session ID and return 200 OK + escaped HTML over HTTPS!" }
+        ],
+        steps: [
+          { codeLine: 0, note: "1. Browser submits POST /login + checks DNS (bank.com -> 192.168.1.10)." },
+          { codeLine: 1, note: "2. HTTPS/TLS Handshake locks the tunnel; Apache accepts HTTP & forwards to PHP." },
+          { codeLine: 2, note: "3. PHP checks CSRF token & queries MySQL with a prepared statement." },
+          { codeLine: 3, note: "4. PHP verifies password_verify() against the salted bcrypt hash." },
+          { codeLine: 4, note: "5. PHP creates session, sets HttpOnly/Secure/SameSite cookie, & returns 200 OK HTML!" }
+        ],
+        buildScene() {
+          return `
+            <svg class="stage-svg" viewBox="0 0 760 285">
+              ${SVG_DEFS}
+              <g class="svg-confetti">
+                <circle cx="90" cy="40" r="4" fill="#f43f5e"/><circle cx="670" cy="44" r="4" fill="#3b82f6"/>
+                <rect x="200" y="24" width="8" height="8" rx="2" fill="#fbbf24"/>
+                <rect x="550" y="26" width="8" height="8" rx="2" fill="#10b981"/>
+                <circle cx="380" cy="24" r="4" fill="#8b5cf6"/>
+              </g>
+              <path class="svg-dash" d="M 130 105 Q 190 48 250 56" fill="none" stroke="#60a5fa" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#arrBlue)"/>
+              <path class="svg-dash" d="M 325 56 Q 385 48 430 56" fill="none" stroke="#60a5fa" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#arrBlue)"/>
+              <path class="svg-dash" d="M 500 62 Q 560 72 604 102" fill="none" stroke="#60a5fa" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#arrBlue)"/>
+              <path class="svg-dash" d="M 615 178 Q 565 215 510 218" fill="none" stroke="#4ade80" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#arrGreen)"/>
+              <path class="svg-dash" d="M 430 222 Q 360 228 295 218" fill="none" stroke="#4ade80" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#arrGreen)"/>
+              <path class="svg-dash" d="M 225 214 Q 165 202 128 176" fill="none" stroke="#4ade80" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#arrGreen)"/>
+              ${miniLaptop(24, 96, 0.85, "excited", "1. Browser")}
+              <g transform="translate(248, 22)">
+                <rect x="0" y="0" width="84" height="44" rx="9" fill="#fef3c7" stroke="#1e293b" stroke-width="1.8"/>
+                <text x="42" y="20" text-anchor="middle" font-size="10.5" font-weight="900" fill="#1e293b">2. DNS</text>
+                <text x="42" y="34" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">-> IP Address</text>
+              </g>
+              <g transform="translate(422, 22)">
+                <rect x="0" y="0" width="88" height="44" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+                <text x="44" y="20" text-anchor="middle" font-size="10.5" font-weight="900" fill="#166534">3. HTTPS/TLS</text>
+                <text x="44" y="34" text-anchor="middle" font-size="8.5" font-weight="700" fill="#166534">Cert ✓ Locked</text>
+              </g>
+              ${miniApache(550, 48, 0.78, "4. Apache")}
+              ${miniPhp(614, 108, 0.85, "5. PHP")}
+              ${miniMysql(440, 178, 0.8, "6. MySQL")}
+              <g transform="translate(210, 186)">
+                <rect x="0" y="0" width="110" height="46" rx="10" fill="#fef9c3" stroke="#f59e0b" stroke-width="2"/>
+                <text x="55" y="20" text-anchor="middle" font-size="10" font-weight="900" fill="#1e293b">7. Session +</text>
+                <text x="55" y="35" text-anchor="middle" font-size="9.5" font-weight="800" fill="#16a34a">200 OK HTML</text>
+              </g>
+              <circle id="l13Orb" cx="128" cy="105" r="8" fill="#7c5dfa" stroke="#fff" stroke-width="2"/>
+            </svg>`;
+        },
+        onStep(stepIdx) {
+          const pts = [[185, 70], [465, 44], [645, 130], [470, 215], [140, 186]][stepIdx];
+          document.getElementById("l13Orb").setAttribute("cx", String(pts[0]));
+          document.getElementById("l13Orb").setAttribute("cy", String(pts[1]));
+        },
+        finalQuiz: [
+          {
+            q: "1. What is the main job of DNS before an HTTP request is sent?",
+            opts: ["Encrypt passwords", "Translate a domain name like example.com into an IP address", "Run PHP files", "Connect to MySQL"],
+            ans: 1
+          },
+          {
+            q: "2. Which statement about HTTPS is TRUE?",
+            opts: ["HTTPS stops SQL Injection", "HTTPS stops XSS", "HTTPS encrypts data in transit using TLS & certificates, but does NOT stop SQLi or XSS", "HTTPS replaces cookies"],
+            ans: 2
+          },
+          {
+            q: "3. Which server component talks directly to MySQL?",
+            opts: ["The user's Browser", "Apache / Nginx", "The PHP Engine (MySQLi or PDO)", "DNS"],
+            ans: 2
+          },
+          {
+            q: "4. What is the #1 defense against SQL Injection?",
+            opts: ["Prepared statements (prepare() + bind_param())", "Using GET instead of POST", "Adding HttpOnly to cookies", "Installing Nginx"],
+            ans: 0
+          },
+          {
+            q: "5. How do you stop XSS and CSRF respectively?",
+            opts: ["MD5 & FTP", "htmlspecialchars()/textContent/CSP for XSS; CSRF token + SameSite for CSRF", "DNS & Port 22", "Only password_hash()"],
+            ans: 1
+          }
+        ]
+      }
     ];
 
+    // =========================================================
+    // App State & Persistence
+    // =========================================================
     const state = {
       currentLesson: 1,
       completed: (() => {
@@ -874,7 +2064,7 @@
       isPlaying: false,
       speed: 1,
       timer: null,
-      activePanel: null // "try" | "quiz" | null
+      activePanel: null
     };
 
     function saveCompleted() {
@@ -889,100 +2079,25 @@
       }
     }
 
-    // =========================================================
-    // Lesson 1 Data (Full Quality)
-    // =========================================================
-    const LESSON_1_STEPS = [
-      {
-        codeLine: 0,
-        bubble: "GET /pizza HTTP/1.1",
-        bubbleSide: "laptop",
-        laptopMood: "happy",
-        serverMood: "idle",
-        showPizza: false,
-        showDnsGlow: false,
-        envMode: "req",
-        t: 0.08,
-        arc: "top",
-        note: "Step 1: The Browser (Client) wants /pizza and packs an HTTP GET request into a winged envelope."
-      },
-      {
-        codeLine: 1,
-        bubble: "DNS: pizza.dev -> 93.184.216.34",
-        bubbleSide: "dns",
-        laptopMood: "happy",
-        serverMood: "idle",
-        showPizza: false,
-        showDnsGlow: true,
-        envMode: "req",
-        t: 0.36,
-        arc: "top",
-        note: "Step 2: Quick DNS Lookup! DNS turns the name 'pizza.dev' into the server's IP address."
-      },
-      {
-        codeLine: 2,
-        bubble: "Accept: text/html (Flying over HTTP!)",
-        bubbleSide: "env",
-        laptopMood: "happy",
-        serverMood: "surprised",
-        showPizza: false,
-        showDnsGlow: false,
-        envMode: "req",
-        t: 0.78,
-        arc: "top",
-        note: "Step 3: The HTTP Request envelope flies along the blue dashed path with headers to the Server."
-      },
-      {
-        codeLine: 4,
-        bubble: "200 OK! Baking fresh HTML!",
-        bubbleSide: "server",
-        laptopMood: "happy",
-        serverMood: "happy",
-        showPizza: true,
-        showDnsGlow: false,
-        envMode: "res",
-        t: 0.14,
-        arc: "bottom",
-        note: "Step 4: The Server reads /pizza, prepares the page, and replies with status code 200 OK."
-      },
-      {
-        codeLine: 6,
-        bubble: "200 OK — Delivered!",
-        bubbleSide: "laptop",
-        laptopMood: "excited",
-        serverMood: "happy",
-        showPizza: true,
-        showDnsGlow: false,
-        envMode: "res",
-        t: 0.90,
-        arc: "bottom",
-        note: "Step 5: The HTTP Response flies back on the green path. The Browser renders the HTML page!"
-      }
-    ];
-
-    const LESSON_1_CODE = [
-      { text: "GET /pizza?size=large HTTP/1.1", note: "Request line: Method (GET), Path (/pizza), Query (?size=large), and HTTP version." },
-      { text: "Host: pizza.dev", note: "Host header: Tells the server which domain name was requested (resolved via DNS)." },
-      { text: "Accept: text/html", note: "Header: Tells the server the browser expects an HTML webpage in return." },
-      { text: "", note: "Blank line separates headers from the body (GET requests normally have an empty body)." },
-      { text: "HTTP/1.1 200 OK", note: "Status line: 200 OK means success! Other codes: 302 Redirect, 403 Forbidden, 404 Missing, 500 Error." },
-      { text: "Content-Type: text/html; charset=UTF-8", note: "Response header: Tells the browser how to decode the response body." },
-      { text: "<h1>Fresh Margherita Pizza!</h1>", note: "Response body: The HTML content the browser turns into a visible webpage." }
-    ];
+    function stopAnim() {
+      state.isPlaying = false;
+      if (state.timer) { clearInterval(state.timer); state.timer = null; }
+      const pb = document.getElementById("playBtn");
+      if (pb) pb.textContent = "▶ Play";
+    }
 
     // =========================================================
-    // Sidebar Renderer
+    // Render Sidebar (All 13 Lessons Freely Accessible)
     // =========================================================
     function renderSidebar() {
       const list = document.getElementById("lessonList");
       list.innerHTML = "";
 
-      LESSONS_META.forEach((m) => {
+      LESSONS.forEach((m) => {
         const li = document.createElement("li");
         const btn = document.createElement("button");
         btn.className = "lesson-btn";
         if (m.id === state.currentLesson) btn.classList.add("active");
-        if (!m.ready) btn.classList.add("locked");
 
         const iconWrap = document.createElement("span");
         iconWrap.style.display = "grid";
@@ -991,7 +2106,7 @@
 
         const label = document.createElement("span");
         label.className = "lesson-label";
-        label.textContent = `${m.id}. ${m.title}`;
+        label.textContent = `${m.id}. ${m.sidebarTitle}`;
 
         const status = document.createElement("span");
         status.className = "lesson-status";
@@ -1008,219 +2123,54 @@
         btn.addEventListener("click", () => {
           stopAnim();
           state.currentLesson = m.id;
+          state.animStep = 0;
           state.activePanel = null;
           renderSidebar();
           renderMain();
           closeMobileSidebar();
+          window.scrollTo({ top: 0, behavior: "smooth" });
         });
 
         li.appendChild(btn);
         list.appendChild(li);
       });
 
-      document.getElementById("lessonCountText").textContent = `Lesson ${state.currentLesson} of ${LESSONS_META.length}`;
-      document.getElementById("mobileCrumb").textContent = `Lesson ${state.currentLesson} of ${LESSONS_META.length}`;
-      document.getElementById("progressRatio").textContent = `${state.completed.length}/${LESSONS_META.length}`;
-      document.getElementById("progressFill").style.width = `${Math.round((state.completed.length / LESSONS_META.length) * 100)}%`;
+      document.getElementById("lessonCountText").textContent = `Lesson ${state.currentLesson} of ${LESSONS.length}`;
+      document.getElementById("mobileCrumb").textContent = `Lesson ${state.currentLesson} of ${LESSONS.length}`;
+      document.getElementById("progressRatio").textContent = `${state.completed.length}/${LESSONS.length}`;
+      document.getElementById("progressFill").style.width = `${Math.round((state.completed.length / LESSONS.length) * 100)}%`;
     }
 
     // =========================================================
-    // Main Lesson Renderer
+    // Render Active Lesson
     // =========================================================
     function renderMain() {
       const mount = document.getElementById("lessonMount");
-      const meta = LESSONS_META.find((m) => m.id === state.currentLesson);
-
-      if (!meta.ready) {
-        mount.innerHTML = `
-          <h1 class="lesson-heading">${meta.id}. ${escapeText(meta.title)}</h1>
-          <div class="stage-card" style="padding:28px;">
-            <p style="margin-top:0; font-weight:700; color:var(--text-muted);">
-              Lesson ${meta.id} (${escapeText(meta.title)}) will be added next once you approve Lesson 1 and the design system!
-            </p>
-            <button class="ctrl-btn play-btn" id="backL1Btn">← Return to Lesson 1</button>
-          </div>
-        `;
-        document.getElementById("backL1Btn").addEventListener("click", () => {
-          state.currentLesson = 1;
-          renderSidebar();
-          renderMain();
-        });
-        return;
-      }
+      const lesson = LESSONS.find((l) => l.id === state.currentLesson);
 
       mount.innerHTML = `
-        <h1 class="lesson-heading">1. Client and Server</h1>
+        <h1 class="lesson-heading">${escapeText(lesson.heading)}</h1>
 
         <div class="story-banner">
-          <!-- Cute Inline SVG Pizza Icon -->
-          <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" style="flex-shrink:0;">
-            <path d="M5 7 Q16 3 27 7 L16 28 Z" fill="#fde047" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M4 7 Q16 2 28 7" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="15" cy="13" r="2.2" fill="#ef4444"/>
-            <circle cx="19" cy="16" r="2" fill="#ef4444"/>
-            <circle cx="13" cy="19" r="1.8" fill="#ef4444"/>
-          </svg>
-          <div>
-            <strong>Short Story:</strong> Like ordering a pizza by mail! Your <strong>Browser (Client)</strong> sends an order envelope to the <strong>Server</strong> (using <strong>DNS</strong> to look up its address), and the Server sends back the hot webpage.
-          </div>
+          <span style="flex-shrink:0; display:grid; place-items:center;">${lesson.storyIcon}</span>
+          <div><strong>Short Story:</strong> ${escapeText(lesson.story)}</div>
         </div>
 
-        <!-- Animation Stage Card -->
         <section class="stage-card">
           <div class="stage-canvas">
-            <svg class="stage-svg" id="l1Svg" viewBox="0 0 760 280" aria-label="Client and Server HTTP animation">
-              <defs>
-                <marker id="arrowBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M0 1 L10 5 L0 9 z" fill="#60a5fa"/>
-                </marker>
-                <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M0 1 L10 5 L0 9 z" fill="#4ade80"/>
-                </marker>
-              </defs>
-
-              <!-- Curved Dashed Request & Response Paths -->
-              <path id="reqPath" class="svg-dash" d="M 215 110 Q 380 42 545 118" fill="none" stroke="#60a5fa" stroke-width="3.2" stroke-dasharray="8 7" marker-end="url(#arrowBlue)"/>
-              <path id="resPath" class="svg-dash" d="M 545 178 Q 380 226 225 186" fill="none" stroke="#4ade80" stroke-width="3.2" stroke-dasharray="8 7" marker-end="url(#arrowGreen)"/>
-
-              <!-- DNS Signpost (Upper Middle) -->
-              <g id="dnsSign" transform="translate(335, 16)">
-                <line x1="45" y1="30" x2="45" y2="54" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>
-                <rect id="dnsBoard" x="0" y="6" width="90" height="26" rx="7" fill="#fef3c7" stroke="#1e293b" stroke-width="2"/>
-                <text x="45" y="18" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e293b">DNS Lookup</text>
-                <text x="45" y="28" text-anchor="middle" font-size="8.2" font-weight="700" fill="#475569">93.184.216.34</text>
-              </g>
-
-              <!-- Status label on bottom response path -->
-              <text x="382" y="195" text-anchor="middle" font-size="14" font-weight="800" fill="#22c55e">200 OK</text>
-
-              <!-- LEFT CHARACTER: Cute Laptop (Browser / Client) -->
-              <g id="laptopChar" transform="translate(68, 92)">
-                <!-- Waving Left Arm -->
-                <path d="M18 68 Q2 52 8 36" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>
-                <circle cx="8" cy="35" r="5" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
-                <!-- Waving Right Arm -->
-                <path d="M114 68 Q130 52 124 36" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>
-                <circle cx="124" cy="35" r="5" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
-                <!-- Screen Frame -->
-                <rect x="20" y="12" width="92" height="66" rx="9" fill="#94a3b8" stroke="#1e293b" stroke-width="2.6" transform="rotate(-4 66 45)"/>
-                <rect x="27" y="19" width="78" height="50" rx="5" fill="#eff6ff" stroke="#1e293b" stroke-width="1.8" transform="rotate(-4 66 45)"/>
-                <!-- Kawaii Face on Screen -->
-                <circle class="svg-eye" cx="50" cy="40" r="4.5" fill="#1e293b"/>
-                <circle cx="48.5" cy="38.5" r="1.5" fill="#ffffff"/>
-                <circle class="svg-eye" cx="80" cy="38" r="4.5" fill="#1e293b"/>
-                <circle cx="78.5" cy="36.5" r="1.5" fill="#ffffff"/>
-                <circle cx="41" cy="47" r="4" fill="#fda4af" opacity="0.75"/>
-                <circle cx="89" cy="45" r="4" fill="#fda4af" opacity="0.75"/>
-                <path id="laptopMouth" d="M58 49 Q66 58 74 48" fill="#fb7185" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
-                <!-- Keyboard Base -->
-                <path d="M16 82 L114 75 L136 96 L32 106 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="2.6" stroke-linejoin="round"/>
-                <path d="M36 85 L104 80 L114 91 L44 96 Z" fill="#94a3b8" opacity="0.65"/>
-                <rect x="64" y="95" width="22" height="5" rx="2" fill="#64748b"/>
-                <text x="72" y="128" text-anchor="middle" font-size="14.5" font-weight="800" fill="currentColor">Browser (Client)</text>
-              </g>
-
-              <!-- RIGHT CHARACTER: Cute Server Tower + Pizza Tray -->
-              <g id="serverChar" transform="translate(556, 78)">
-                <!-- Steam lines above server -->
-                <path d="M58 10 Q54 3 59 -3" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
-                <path d="M70 8 Q66 1 71 -5" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
-                <path d="M82 10 Q78 3 83 -3" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
-                <!-- Server Body -->
-                <rect x="34" y="16" width="66" height="102" rx="11" fill="#cbd5e1" stroke="#1e293b" stroke-width="2.6"/>
-                <rect x="41" y="23" width="52" height="88" rx="6" fill="#e2e8f0"/>
-                <!-- Drive bays & LEDs -->
-                <rect x="46" y="28" width="42" height="10" rx="3" fill="#94a3b8"/>
-                <circle cx="53" cy="33" r="2.2" fill="#22c55e"/>
-                <circle cx="60" cy="33" r="2.2" fill="#38bdf8"/>
-                <!-- Cute Face -->
-                <circle class="svg-eye" cx="55" cy="54" r="4" fill="#1e293b"/>
-                <circle cx="53.8" cy="52.8" r="1.3" fill="#ffffff"/>
-                <circle class="svg-eye" cx="79" cy="54" r="4" fill="#1e293b"/>
-                <circle cx="77.8" cy="52.8" r="1.3" fill="#ffffff"/>
-                <circle cx="48" cy="60" r="3.4" fill="#fda4af" opacity="0.8"/>
-                <circle cx="86" cy="60" r="3.4" fill="#fda4af" opacity="0.8"/>
-                <path id="serverMouth" d="M61 62 Q67 69 73 62" fill="#fb7185" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
-                <!-- Cute Bowtie -->
-                <polygon points="58,74 67,78 58,82" fill="#334155" stroke="#1e293b" stroke-width="1.3"/>
-                <polygon points="76,74 67,78 76,82" fill="#334155" stroke="#1e293b" stroke-width="1.3"/>
-                <circle cx="67" cy="78" r="2.3" fill="#475569"/>
-                <!-- Lower vents -->
-                <line x1="48" y1="92" x2="86" y2="92" stroke="#64748b" stroke-width="2.4" stroke-linecap="round"/>
-                <line x1="48" y1="99" x2="86" y2="99" stroke="#64748b" stroke-width="2.4" stroke-linecap="round"/>
-                <!-- Right hand waving -->
-                <path d="M100 72 Q112 76 110 92" fill="none" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
-                <circle cx="110" cy="94" r="4.5" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
-                <!-- Left Arm + Pizza Serving Tray -->
-                <path d="M34 74 Q22 78 16 70" fill="none" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
-                <g id="pizzaTray">
-                  <ellipse cx="4" cy="71" rx="28" ry="8" fill="#f1f5f9" stroke="#1e293b" stroke-width="2.2"/>
-                  <path d="M-12 69 L8 50 L20 68 Z" fill="#fde047" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
-                  <path d="M-12 69 Q-3 73 20 68" fill="none" stroke="#d97706" stroke-width="3.5" stroke-linecap="round"/>
-                  <circle cx="4" cy="61" r="2.5" fill="#ef4444"/>
-                  <circle cx="10" cy="65" r="2.2" fill="#ef4444"/>
-                </g>
-                <text x="67" y="142" text-anchor="middle" font-size="14.5" font-weight="800" fill="currentColor">Server</text>
-              </g>
-
-              <!-- Cute Bush + Peeking Ninja (Bottom Right) -->
-              <g class="svg-ninja-peek" transform="translate(465, 224)">
-                <!-- Ninja Head -->
-                <circle cx="52" cy="24" r="19" fill="#334155" stroke="#1e293b" stroke-width="2.2"/>
-                <rect x="33" y="15" width="38" height="10" rx="5" fill="#fde68a" stroke="#1e293b" stroke-width="1.5"/>
-                <circle class="svg-eye" cx="45" cy="20" r="2.2" fill="#1e293b"/>
-                <circle class="svg-eye" cx="59" cy="20" r="2.2" fill="#1e293b"/>
-                <path d="M33 13 Q52 10 71 13" fill="none" stroke="#ef4444" stroke-width="3"/>
-                <path d="M71 13 L81 9 L77 17 Z" fill="#ef4444"/>
-                <!-- Bush Leaves -->
-                <path d="M8 46 Q6 28 22 30 Q26 19 38 28 Q52 24 62 32 Q76 22 86 33 Q96 31 94 46 Z" fill="#4ade80" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
-              </g>
-
-              <!-- WINGED ENVELOPE CHARACTER (Animated along curved dashed path!) -->
-              <g id="flyingEnvGroup" transform="translate(340, 74)" style="cursor:pointer;">
-                <!-- Little Wings -->
-                <g class="svg-wing">
-                  <path d="M-24 0 Q-40 -14 -36 2 Q-42 9 -24 10" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
-                </g>
-                <g class="svg-wing">
-                  <path d="M24 0 Q40 -14 36 2 Q42 9 24 10" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
-                </g>
-                <!-- Mailman Cap -->
-                <ellipse cx="0" cy="-16" rx="14" ry="7" fill="#3b82f6" stroke="#1e293b" stroke-width="2"/>
-                <path d="M-12 -12 L14 -12 L18 -9 L-10 -9 Z" fill="#1d4ed8" stroke="#1e293b" stroke-width="1.6"/>
-                <!-- Envelope Body -->
-                <rect id="envBodyRect" x="-24" y="-10" width="48" height="32" rx="6" fill="#fef3c7" stroke="#1e293b" stroke-width="2.2"/>
-                <path id="envFlapPath" d="M-24 -8 L0 8 L24 -8" fill="#fde68a" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
-                <!-- Cute Face -->
-                <circle class="svg-eye" cx="-9" cy="10" r="2.1" fill="#1e293b"/>
-                <circle class="svg-eye" cx="9" cy="10" r="2.1" fill="#1e293b"/>
-                <path d="M-4 13 Q0 17 4 13" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
-              </g>
-
-              <!-- Dynamic Speech Bubble (positioned via JS) -->
-              <g id="speechGroup" transform="translate(360, 14)">
-                <rect id="speechBox" x="0" y="0" width="160" height="34" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
-                <text id="speechText" x="80" y="21" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e293b">GET /pizza HTTP/1.1</text>
-              </g>
-            </svg>
-
-            <button class="click-open-btn" id="openEnvBtn">Click to open!</button>
+            ${lesson.buildScene()}
+            ${lesson.hasEnvelopeBtn ? `<button class="click-open-btn" id="openEnvBtn">Click to open!</button>` : ""}
           </div>
-
-          <div class="key-note-strip" id="stageNote">
-            Step 1: The Browser (Client) wants /pizza and packs an HTTP GET request into a winged envelope.
-          </div>
-
+          <div class="key-note-strip" id="stageNote"></div>
           <div class="controls-row">
             <button class="ctrl-btn" id="prevBtn">← Previous</button>
             <button class="ctrl-btn play-btn" id="playBtn">▶ Play</button>
             <button class="ctrl-btn" id="nextBtn">Next →</button>
             <button class="ctrl-btn" id="replayBtn">↻ Replay</button>
-            <button class="ctrl-btn" id="speedBtn" title="Change playback speed">1x</button>
+            <button class="ctrl-btn" id="speedBtn">${state.speed}x</button>
           </div>
         </section>
 
-        <!-- Bottom Row: Dark Code Window + Try It & Quiz Cards -->
         <div class="bottom-grid">
           <div class="code-window" dir="ltr">
             <div class="code-titlebar">
@@ -1229,7 +2179,7 @@
                 <span class="mac-dot" style="background:#f59e0b;"></span>
                 <span class="mac-dot" style="background:#22c55e;"></span>
               </div>
-              <span class="code-caption">http-exchange.txt</span>
+              <span class="code-caption">${escapeText(lesson.codeFile)}</span>
             </div>
             <div class="code-body" id="codeBody"></div>
             <div class="code-explain" id="codeExplain"></div>
@@ -1246,9 +2196,9 @@
                   </svg>
                   <h3 style="margin:0;">Try It Yourself</h3>
                 </div>
-                <p style="margin-top:8px;">Write &amp; send your request!</p>
+                <p style="margin-top:8px;">${escapeText(lesson.trySub)}</p>
               </div>
-              <span style="font-size:0.82rem; font-weight:800; color:#047857;">Open Request Lab →</span>
+              <span style="font-size:0.82rem; font-weight:800; color:#047857;">Open Interactive Lab →</span>
             </button>
 
             <button class="action-card quiz-card" id="quizCardBtn">
@@ -1256,33 +2206,19 @@
                 <path d="M14 3l2.2 6.2L22 11.4l-5.8 2.2L14 20l-2.2-6.4L6 11.4l5.8-2.2z" fill="#7c3aed"/>
                 <circle cx="22" cy="6" r="2" fill="#a78bfa"/>
               </svg>
-              <h3 style="margin:0;">Quiz Time</h3>
-              <p>Test your knowledge!</p>
+              <h3 style="margin:0;">${lesson.id === 13 ? "Final Quiz & Score" : "Quiz Time"}</h3>
+              <p>${lesson.id === 13 ? "Earn your certificate!" : "Test your knowledge!"}</p>
             </button>
           </div>
         </div>
 
-        <!-- Expandable Try It / Quiz Panel -->
         <section class="workspace-panel" id="workspacePanel"></section>
       `;
 
-      wireLesson1();
+      wireLesson(lesson);
     }
 
-    // =========================================================
-    // Lesson 1 Animation, Code Sync, Envelope, Try It & Quiz
-    // =========================================================
-    function wireLesson1() {
-      const reqPath = document.getElementById("reqPath");
-      const resPath = document.getElementById("resPath");
-      const envGroup = document.getElementById("flyingEnvGroup");
-      const envBody = document.getElementById("envBodyRect");
-      const envFlap = document.getElementById("envFlapPath");
-      const speechGroup = document.getElementById("speechGroup");
-      const speechBox = document.getElementById("speechBox");
-      const speechText = document.getElementById("speechText");
-      const dnsBoard = document.getElementById("dnsBoard");
-      const pizzaTray = document.getElementById("pizzaTray");
+    function wireLesson(lesson) {
       const stageNote = document.getElementById("stageNote");
       const playBtn = document.getElementById("playBtn");
       const prevBtn = document.getElementById("prevBtn");
@@ -1294,7 +2230,7 @@
         const body = document.getElementById("codeBody");
         const exp = document.getElementById("codeExplain");
         body.innerHTML = "";
-        LESSON_1_CODE.forEach((line, i) => {
+        lesson.code.forEach((line, i) => {
           const row = document.createElement("div");
           row.className = "code-line" + (i === activeLineIdx ? " active" : "");
           const ln = document.createElement("span");
@@ -1306,8 +2242,7 @@
           row.appendChild(txt);
           row.addEventListener("click", () => {
             stopAnim();
-            // Jump to matching step if available
-            const matchIdx = LESSON_1_STEPS.findIndex((s) => s.codeLine === i);
+            const matchIdx = lesson.steps.findIndex((s) => s.codeLine === i);
             if (matchIdx !== -1) {
               state.animStep = matchIdx;
               applyStep(state.animStep);
@@ -1317,67 +2252,26 @@
           });
           body.appendChild(row);
         });
-        exp.textContent = `Line ${activeLineIdx + 1}: ${LESSON_1_CODE[activeLineIdx].note}`;
+        exp.textContent = `Line ${activeLineIdx + 1}: ${lesson.code[activeLineIdx].note}`;
       }
 
       function applyStep(idx) {
-        const s = LESSON_1_STEPS[idx];
-        const pathEl = s.arc === "top" ? reqPath : resPath;
-        const len = pathEl.getTotalLength();
-        const pt = pathEl.getPointAtLength(len * s.t);
-
-        envGroup.setAttribute("transform", `translate(${pt.x.toFixed(1)}, ${(pt.y - 6).toFixed(1)})`);
-
-        // Color envelope: warm cream for Request, mint green for Response
-        if (s.envMode === "res") {
-          envBody.setAttribute("fill", "#d1fae5");
-          envFlap.setAttribute("fill", "#6ee7b7");
-        } else {
-          envBody.setAttribute("fill", "#fef3c7");
-          envFlap.setAttribute("fill", "#fde68a");
-        }
-
-        // DNS highlight & Pizza visibility
-        dnsBoard.setAttribute("fill", s.showDnsGlow ? "#fde047" : "#fef3c7");
-        pizzaTray.setAttribute("opacity", s.showPizza ? "1" : "0.25");
-
-        // Laptop & Server mouth moods
-        const laptopMouth = document.getElementById("laptopMouth");
-        if (s.laptopMood === "excited") {
-          laptopMouth.setAttribute("d", "M56 47 Q66 61 76 47");
-        } else {
-          laptopMouth.setAttribute("d", "M58 49 Q66 57 74 48");
-        }
-
-        // Position speech bubble dynamically
-        speechText.textContent = s.bubble;
-        const boxW = Math.max(150, s.bubble.length * 7.4 + 26);
-        speechBox.setAttribute("width", String(boxW));
-        speechText.setAttribute("x", String(boxW / 2));
-
-        let bx = pt.x - boxW / 2;
-        let by = pt.y - 68;
-        if (s.bubbleSide === "laptop") { bx = 46; by = 40; }
-        if (s.bubbleSide === "server") { bx = 520; by = 32; }
-        if (s.bubbleSide === "dns") { bx = 260; by = 68; }
-        bx = Math.max(12, Math.min(748 - boxW, bx));
-        by = Math.max(8, by);
-        speechGroup.setAttribute("transform", `translate(${bx.toFixed(0)}, ${by.toFixed(0)})`);
-
-        stageNote.textContent = s.note;
+        const step = lesson.steps[idx];
+        stageNote.textContent = step.note;
         prevBtn.disabled = idx === 0;
-        nextBtn.disabled = idx === LESSON_1_STEPS.length - 1;
-        renderCode(s.codeLine);
+        nextBtn.disabled = idx === lesson.steps.length - 1;
+        renderCode(step.codeLine);
+        lesson.onStep(idx);
       }
 
       function startAnim() {
-        if (state.animStep >= LESSON_1_STEPS.length - 1) state.animStep = 0;
+        if (state.animStep >= lesson.steps.length - 1) state.animStep = 0;
         state.isPlaying = true;
         playBtn.textContent = "⏸ Pause";
         applyStep(state.animStep);
         if (state.timer) clearInterval(state.timer);
         state.timer = setInterval(() => {
-          if (state.animStep < LESSON_1_STEPS.length - 1) {
+          if (state.animStep < lesson.steps.length - 1) {
             state.animStep++;
             applyStep(state.animStep);
           } else {
@@ -1393,7 +2287,7 @@
       });
       nextBtn.addEventListener("click", () => {
         stopAnim();
-        if (state.animStep < LESSON_1_STEPS.length - 1) { state.animStep++; applyStep(state.animStep); }
+        if (state.animStep < lesson.steps.length - 1) { state.animStep++; applyStep(state.animStep); }
       });
       replayBtn.addEventListener("click", () => {
         stopAnim();
@@ -1402,40 +2296,31 @@
       });
       speedBtn.addEventListener("click", () => {
         const speeds = [0.5, 1, 2];
-        const nextIdx = (speeds.indexOf(state.speed) + 1) % speeds.length;
-        state.speed = speeds[nextIdx];
+        state.speed = speeds[(speeds.indexOf(state.speed) + 1) % speeds.length];
         speedBtn.textContent = `${state.speed}x`;
         if (state.isPlaying) startAnim();
       });
 
-      // Open Envelope Modal
-      const openFn = () => openEnvelopeModal();
-      document.getElementById("openEnvBtn").addEventListener("click", openFn);
-      envGroup.addEventListener("click", openFn);
+      if (lesson.hasEnvelopeBtn) {
+        const openFn = () => openEnvelopeModal();
+        document.getElementById("openEnvBtn").addEventListener("click", openFn);
+        const env = document.getElementById("l1Env");
+        if (env) env.addEventListener("click", openFn);
+      }
 
-      // Try It Yourself & Quiz Cards
-      document.getElementById("tryCardBtn").addEventListener("click", () => openWorkspace("try"));
-      document.getElementById("quizCardBtn").addEventListener("click", () => openWorkspace("quiz"));
+      document.getElementById("tryCardBtn").addEventListener("click", () => openWorkspace("try", lesson));
+      document.getElementById("quizCardBtn").addEventListener("click", () => openWorkspace("quiz", lesson));
 
       applyStep(state.animStep);
     }
 
-    function stopAnim() {
-      state.isPlaying = false;
-      if (state.timer) { clearInterval(state.timer); state.timer = null; }
-      const pb = document.getElementById("playBtn");
-      if (pb) pb.textContent = "▶ Play";
-    }
-
     // =========================================================
-    // Clickable Envelope Modal
+    // Lesson 1 Envelope Modal
     // =========================================================
     function openEnvelopeModal() {
       const modal = document.getElementById("envModal");
       const body = document.getElementById("envModalBody");
-      const step = LESSON_1_STEPS[state.animStep];
-      const showRes = step.envMode === "res";
-
+      const showRes = state.animStep >= 3;
       body.innerHTML = `
         <p style="margin-top:0; color:var(--text-muted); font-size:0.93rem;">
           URL anatomy: <code>https://pizza.dev/pizza?size=large</code> &rarr; <strong>Scheme</strong> + <strong>Domain</strong> + <strong>Path</strong> + <strong>Query String</strong>
@@ -1445,20 +2330,16 @@
 Host: pizza.dev
 Accept: text/html
 
-(Empty body — GET puts parameters in the URL; POST puts data in the body!)</pre>
+(Empty body — GET uses URL params; POST puts data in the body!)</pre>
         ${showRes ? `
           <strong style="font-size:0.92rem;">HTTP Response (Server &rarr; Client)</strong>
           <pre class="ltr-pre">HTTP/1.1 200 OK
 Content-Type: text/html; charset=UTF-8
 
 &lt;h1&gt;Fresh Margherita Pizza!&lt;/h1&gt;</pre>
-        ` : `
-          <div class="feedback-box warn">
-            The Server hasn't replied yet at Step ${state.animStep + 1}! Click <strong>Next</strong> to Step 4 or 5 to inspect the Response envelope too.
-          </div>
-        `}
-        <div style="margin-top:14px;">
-          <strong style="font-size:0.9rem;">Common Status Codes:</strong>
+        ` : `<div class="feedback-box warn">The Server hasn't replied yet at Step ${state.animStep + 1}. Click <strong>Next</strong> to Step 4 or 5 to inspect the Response!</div>`}
+        <div style="margin-top:12px;">
+          <strong style="font-size:0.9rem;">Status Codes:</strong>
           <div class="badge-row">
             <span class="mini-chip">200 OK</span>
             <span class="mini-chip">302 Redirect</span>
@@ -1467,173 +2348,533 @@ Content-Type: text/html; charset=UTF-8
             <span class="mini-chip">500 Server Error</span>
           </div>
           <p style="margin:6px 0 0; font-size:0.82rem; color:var(--text-muted);">
-            Simplification note: HTTP/1.1 is shown as readable text; modern HTTP/2 and HTTP/3 send binary frames, and real DNS uses caches and multiple resolvers.
+            Simplification note: HTTP/1.1 is shown as readable text; HTTP/2 and HTTP/3 send binary frames, and real DNS uses caches and resolvers.
           </p>
-        </div>
-      `;
+        </div>`;
       modal.classList.add("open");
     }
 
     // =========================================================
-    // Try It Yourself + Quiz Panel
+    // Try It Yourself + Quiz Panel for ALL 13 Lessons
     // =========================================================
-    function openWorkspace(mode) {
+    function openWorkspace(mode, lesson) {
       const panel = document.getElementById("workspacePanel");
       state.activePanel = mode;
       panel.classList.add("open");
 
       if (mode === "try") {
-        panel.innerHTML = `
-          <div class="panel-header">
-            <h2>Try It Yourself: Build &amp; Send an HTTP Request</h2>
-            <button class="ctrl-btn" id="closePanelBtn">✕ Close</button>
-          </div>
+        renderTryLab(panel, lesson.id);
+      } else {
+        renderQuizBox(panel, lesson);
+      }
+
+      const closeBtn = panel.querySelector("#closePanelBtn");
+      if (closeBtn) {
+        closeBtn.addEventListener("click", () => {
+          panel.classList.remove("open");
+          state.activePanel = null;
+        });
+      }
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderTryLab(panel, id) {
+      const hdr = (title) => `
+        <div class="panel-header">
+          <h2>Try It Yourself: ${escapeText(title)}</h2>
+          <button class="ctrl-btn" id="closePanelBtn">✕ Close</button>
+        </div>`;
+
+      if (id === 1) {
+        panel.innerHTML = hdr("Build & Send an HTTP Request") + `
           <div class="try-grid">
             <div class="sub-box">
-              <div class="field">
-                <label for="tryMethod">HTTP Method</label>
-                <select id="tryMethod">
-                  <option value="GET">GET (parameters go in URL)</option>
-                  <option value="POST">POST (data goes in Request Body)</option>
-                </select>
+              <div class="field"><label>HTTP Method</label>
+                <select id="t1Method"><option value="GET">GET (URL)</option><option value="POST">POST (Body)</option></select>
               </div>
-              <div class="field">
-                <label for="tryPath">Endpoint Path</label>
-                <select id="tryPath">
+              <div class="field"><label>Path</label>
+                <select id="t1Path">
                   <option value="/pizza">/pizza &rarr; 200 OK</option>
-                  <option value="/old-menu">/old-menu &rarr; 302 Found (Redirect)</option>
+                  <option value="/old-menu">/old-menu &rarr; 302 Redirect</option>
                   <option value="/secret-recipe">/secret-recipe &rarr; 403 Forbidden</option>
                   <option value="/sushi">/sushi &rarr; 404 Not Found</option>
-                  <option value="/broken-oven">/broken-oven &rarr; 500 Server Error</option>
+                  <option value="/broken-oven">/broken-oven &rarr; 500 Error</option>
                 </select>
               </div>
-              <div class="field">
-                <label for="tryParam">Topping / Order Note (safely escaped)</label>
-                <input id="tryParam" type="text" value="pepperoni" maxlength="25" />
-              </div>
-              <button class="ctrl-btn play-btn" id="sendTryBtn">Send Envelope</button>
+              <div class="field"><label>Order Note (safely escaped)</label><input id="t1Val" value="pepperoni" maxlength="25"/></div>
+              <button class="ctrl-btn play-btn" id="t1Go">Send Envelope</button>
             </div>
-            <div class="sub-box">
-              <strong>Live Wire Output</strong>
-              <div id="tryResultArea" style="margin-top:10px; font-size:0.9rem; color:var(--text-muted);">
-                Pick a method and path, then click <strong>Send Envelope</strong>!
-              </div>
-            </div>
-          </div>
-        `;
-
-        panel.querySelector("#sendTryBtn").addEventListener("click", () => {
-          const method = panel.querySelector("#tryMethod").value;
-          const path = panel.querySelector("#tryPath").value;
-          const rawVal = panel.querySelector("#tryParam").value.trim() || "cheese";
-          const encoded = encodeURIComponent(rawVal);
-
-          const targetUrl = method === "GET" ? `${path}?topping=${encoded}` : path;
-          const reqHeaders = method === "POST"
-            ? `Host: pizza.dev\nContent-Type: application/x-www-form-urlencoded`
-            : `Host: pizza.dev\nAccept: text/html`;
-          const reqBody = method === "POST" ? `topping=${encoded}` : `(no body)`;
-
-          const table = {
-            "/pizza": { cls: "st-200", code: "200 OK", headers: "Content-Type: text/html", body: `<h1>Order ready: ${rawVal} pizza!</h1>` },
-            "/old-menu": { cls: "st-302", code: "302 Found", headers: "Location: /pizza", body: `Redirecting browser to /pizza...` },
-            "/secret-recipe": { cls: "st-403", code: "403 Forbidden", headers: "Content-Type: text/plain", body: `Access denied! Secret sauce is staff-only.` },
-            "/sushi": { cls: "st-404", code: "404 Not Found", headers: "Content-Type: text/plain", body: `Not found: This is a pizza server, not a sushi bar!` },
-            "/broken-oven": { cls: "st-500", code: "500 Internal Server Error", headers: "Content-Type: text/plain", body: `Server error: The kitchen oven crashed.` }
+            <div class="sub-box" id="t1Out">Click Send Envelope to inspect DNS + Request + Response!</div>
+          </div>`;
+        panel.querySelector("#t1Go").addEventListener("click", () => {
+          const m = panel.querySelector("#t1Method").value;
+          const p = panel.querySelector("#t1Path").value;
+          const v = panel.querySelector("#t1Val").value.trim() || "cheese";
+          const enc = encodeURIComponent(v);
+          const map = {
+            "/pizza": ["200 OK", "st-200", `<h1>Order ready: ${v} pizza!</h1>`],
+            "/old-menu": ["302 Found", "st-302", "Redirecting to /pizza..."],
+            "/secret-recipe": ["403 Forbidden", "st-403", "Access denied!"],
+            "/sushi": ["404 Not Found", "st-404", "Not found on pizza server."],
+            "/broken-oven": ["500 Server Error", "st-500", "Server crashed!"]
           };
-          const res = table[path];
-
-          const area = panel.querySelector("#tryResultArea");
-          area.innerHTML = "";
-
-          const dnsLine = document.createElement("div");
-          dnsLine.style.marginBottom = "8px";
-          dnsLine.style.fontWeight = "700";
-          dnsLine.textContent = "1. DNS Lookup: pizza.dev -> 93.184.216.34";
-
-          const reqTitle = document.createElement("div");
-          reqTitle.style.fontWeight = "700";
-          reqTitle.textContent = "2. Request Sent:";
-          const reqPre = document.createElement("pre");
-          reqPre.className = "ltr-pre";
-          reqPre.textContent = `${method} ${targetUrl} HTTP/1.1\n${reqHeaders}\n\n${reqBody}`;
-
-          const resTitle = document.createElement("div");
-          resTitle.style.fontWeight = "700";
-          resTitle.textContent = "3. Response Received: ";
-          const pill = document.createElement("span");
-          pill.className = `status-pill ${res.cls}`;
-          pill.textContent = res.code;
-          resTitle.appendChild(pill);
-
-          const resPre = document.createElement("pre");
-          resPre.className = "ltr-pre";
-          resPre.textContent = `HTTP/1.1 ${res.code}\n${res.headers}\n\n${res.body}`;
-
-          area.appendChild(dnsLine);
-          area.appendChild(reqTitle);
-          area.appendChild(reqPre);
-          area.appendChild(resTitle);
-          area.appendChild(resPre);
+          const [code, cls, body] = map[p];
+          const out = panel.querySelector("#t1Out");
+          out.innerHTML = "";
+          const d = document.createElement("div"); d.textContent = "DNS: pizza.dev -> 93.184.216.34"; d.style.fontWeight = "700";
+          const req = document.createElement("pre"); req.className = "ltr-pre";
+          req.textContent = `${m} ${m === "GET" ? p + "?note=" + enc : p} HTTP/1.1\nHost: pizza.dev\n\n${m === "POST" ? "note=" + enc : "(empty body)"}`;
+          const badge = document.createElement("span"); badge.className = `status-pill ${cls}`; badge.textContent = code;
+          const res = document.createElement("pre"); res.className = "ltr-pre";
+          res.textContent = `HTTP/1.1 ${code}\n\n${body}`;
+          out.append(d, req, badge, res);
+        });
+      } else if (id === 2) {
+        panel.innerHTML = hdr("HTTP vs HTTPS Wire Sniffer") + `
+          <div class="try-grid">
+            <div class="sub-box">
+              <div class="field"><label>Protocol</label>
+                <select id="t2Proto"><option value="http">HTTP (Plain Text)</option><option value="https">HTTPS (TLS Encrypted)</option></select>
+              </div>
+              <div class="field"><label>Input / Password</label><input id="t2Inp" value="MyPass2026" maxlength="30"/></div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="ctrl-btn play-btn" id="t2Go">Send Packet</button>
+                <button class="ctrl-btn" id="t2Sqli">Test SQLi over HTTPS</button>
+              </div>
+            </div>
+            <div class="sub-box" id="t2Out">Send a packet to compare what the Attacker sees vs. the Server!</div>
+          </div>`;
+        const runT2 = (val) => {
+          const proto = panel.querySelector("#t2Proto").value;
+          const out = panel.querySelector("#t2Out");
+          out.innerHTML = "";
+          const wire = document.createElement("pre"); wire.className = "ltr-pre";
+          if (proto === "http") {
+            wire.textContent = `Attacker Sniffs (HTTP):\nPOST /login\ninput=${val}  <-- READABLE!`;
+          } else {
+            const hex = Array.from(val).map((c, i) => ((c.charCodeAt(0) * 19 + i * 29) % 256).toString(16).padStart(2, "0")).join(" ");
+            wire.textContent = `Attacker Sniffs (HTTPS TLS):\nCert: bank.dev ✓\nBytes: ${hex} f2 8c  <-- UNREADABLE!`;
+          }
+          const srv = document.createElement("div");
+          srv.className = "feedback-box ok";
+          srv.textContent = `Server decrypts & receives: "${val}"`;
+          out.append(wire, srv);
+          if (val.includes("'") || val.toLowerCase().includes("<script")) {
+            const warn = document.createElement("div");
+            warn.className = "feedback-box bad";
+            warn.textContent = "Notice: Even over HTTPS, the server STILL receives malicious SQLi/XSS characters! HTTPS does NOT fix vulnerable app code.";
+            out.append(warn);
+          }
+        };
+        panel.querySelector("#t2Go").addEventListener("click", () => runT2(panel.querySelector("#t2Inp").value || "secret"));
+        panel.querySelector("#t2Sqli").addEventListener("click", () => {
+          panel.querySelector("#t2Proto").value = "https";
+          panel.querySelector("#t2Inp").value = "' OR 1=1 --";
+          runT2("' OR 1=1 --");
+        });
+      } else if (id === 3) {
+        panel.innerHTML = hdr("Test Server Ports") + `
+          <div class="try-grid">
+            <div class="sub-box">
+              <div class="field"><label>Request Type</label>
+                <select id="t3Req">
+                  <option value="443">HTTP Request (GET /index.html)</option>
+                  <option value="25">Email Message (SMTP)</option>
+                  <option value="21">File Transfer (FTP)</option>
+                  <option value="3306">SQL Query (MySQL)</option>
+                </select>
+              </div>
+              <div class="field"><label>Target Server Port</label>
+                <select id="t3Port">
+                  <option value="443">Port 443 — Web Server (Apache/Nginx)</option>
+                  <option value="25">Port 25 — Mail Service (SMTP)</option>
+                  <option value="21">Port 21 — File Service (FTP)</option>
+                  <option value="3306">Port 3306 — Database Service (MySQL)</option>
+                </select>
+              </div>
+              <button class="ctrl-btn play-btn" id="t3Go">Ping Port</button>
+            </div>
+            <div class="sub-box" id="t3Out">Pick a protocol and port, then click Ping Port!</div>
+          </div>`;
+        panel.querySelector("#t3Go").addEventListener("click", () => {
+          const req = panel.querySelector("#t3Req").value;
+          const port = panel.querySelector("#t3Port").value;
+          const out = panel.querySelector("#t3Out");
+          out.innerHTML = "";
+          const box = document.createElement("div");
+          if (req === port) {
+            box.className = "feedback-box ok";
+            box.textContent = `Success on Port :${port}! The service understood your protocol and replied cleanly.`;
+          } else {
+            box.className = "feedback-box bad";
+            box.textContent = `Protocol Mismatch on Port :${port}! Remember: the Web Server only listens on 80/443—other ports run completely different services.`;
+          }
+          out.append(box);
+        });
+      } else if (id === 4) {
+        panel.innerHTML = hdr("Apache vs Nginx Stress Test") + `
+          <div class="try-grid">
+            <div class="sub-box">
+              <div class="field"><label>Concurrent Requests</label>
+                <select id="t4Load">
+                  <option value="100">100 Concurrent Users</option>
+                  <option value="1000">1,000 Concurrent Users</option>
+                  <option value="10000">10,000 Concurrent Users (C10K)</option>
+                </select>
+              </div>
+              <button class="ctrl-btn play-btn" id="t4Go">Run Benchmark</button>
+            </div>
+            <div class="sub-box" id="t4Out">Compare Apache's thread model vs Nginx's event loop!</div>
+          </div>`;
+        panel.querySelector("#t4Go").addEventListener("click", () => {
+          const n = Number(panel.querySelector("#t4Load").value);
+          const apacheRam = Math.round(n * 1.4);
+          const nginxRam = Math.round(18 + n * 0.03);
+          const out = panel.querySelector("#t4Out");
+          out.innerHTML = "";
+          const pre = document.createElement("pre"); pre.className = "ltr-pre";
+          pre.textContent = `Load: ${n.toLocaleString()} concurrent connections\n\nApache (Threads/Workers):\n  Est. RAM: ~${apacheRam} MB | Status: ${n >= 1000 ? "Queueing requests!" : "Smooth"}\n\nNginx (Single Event Loop):\n  Est. RAM: ~${nginxRam} MB | Status: Handling non-blocking!`;
+          out.append(pre);
+        });
+      } else if (id === 5) {
+        panel.innerHTML = hdr("Inspect PHP Server vs Browser Output") + `
+          <div class="try-grid">
+            <div class="sub-box">
+              <div class="field"><label>$name variable (safely escaped)</label><input id="t5Name" value="Sam" maxlength="25"/></div>
+              <button class="ctrl-btn play-btn" id="t5Go">Execute hi.php on Server</button>
+            </div>
+            <div class="sub-box" id="t5Out">Click Execute to compare server PHP source vs. what the browser receives!</div>
+          </div>`;
+        panel.querySelector("#t5Go").addEventListener("click", () => {
+          const name = panel.querySelector("#t5Name").value.trim() || "Guest";
+          const out = panel.querySelector("#t5Out");
+          out.innerHTML = "";
+          const p1 = document.createElement("pre"); p1.className = "ltr-pre";
+          p1.textContent = `Server File (hi.php):\n<?php\n  $name = "${name}";\n  echo "<h1>Hi, " . htmlspecialchars($name) . "!</h1>";\n?>`;
+          const p2 = document.createElement("pre"); p2.className = "ltr-pre";
+          p2.textContent = `Sent to Browser (NO PHP tags!):\n<h1>Hi, ${name}!</h1>`;
+          out.append(p1, p2);
+        });
+      } else if (id === 6) {
+        panel.innerHTML = hdr("Form + File Upload Superglobals Explorer") + `
+          <div class="try-grid">
+            <div class="sub-box">
+              <div class="field"><label>URL ?id= ($_GET)</label><input id="t6Get" value="42" maxlength="10"/></div>
+              <div class="field"><label>Username ($_POST)</label><input id="t6Post" value="Sam" maxlength="20"/></div>
+              <div class="field"><label>Uploaded File ($_FILES)</label><input id="t6File" type="file"/></div>
+              <div class="field"><label>Cookie user_id ($_COOKIE)</label><input id="t6Cookie" value="abc" maxlength="20"/></div>
+              <button class="ctrl-btn play-btn" id="t6Go">Submit Form</button>
+            </div>
+            <div class="sub-box" id="t6Out">Submit the form to see where every superglobal value lands!</div>
+          </div>`;
+        panel.querySelector("#t6Go").addEventListener("click", () => {
+          const g = panel.querySelector("#t6Get").value || "42";
+          const p = panel.querySelector("#t6Post").value || "Sam";
+          const fObj = panel.querySelector("#t6File").files[0];
+          const fname = fObj ? fObj.name : "photo.jpg (simulated)";
+          const fsize = fObj ? `${fObj.size} bytes` : "24500 bytes";
+          const c = panel.querySelector("#t6Cookie").value || "abc";
+          const out = panel.querySelector("#t6Out");
+          out.innerHTML = "";
+          const items = [
+            ["$_GET", `["id" => "${g}"]`, "URL query • User can modify (untrusted)"],
+            ["$_POST", `["user" => "${p}"]`, "HTTP body • User can modify (untrusted)"],
+            ["$_FILES", `["name" => "${fname}", "size" => "${fsize}"]`, "Upload • Validate type/size (untrusted)"],
+            ["$_COOKIE", `["user_id" => "${c}"]`, "Browser cookie • User can modify (untrusted)"],
+            ["$_SESSION", `["logged_in" => true]`, "Server-side only • Trusted ✓"],
+            ["$_SERVER", `["REQUEST_METHOD" => "POST", "REMOTE_ADDR" => "192.168.1.5"]`, "Web server & headers"],
+            ["$_REQUEST", `Merged GET/POST/COOKIE`, "Depends on php.ini request_order"],
+            ["$_ENV", `["APP_ENV" => "prod"]`, "Depends on php.ini variables_order"],
+            ["$GLOBALS", `Holds all global script vars`, "Avoid mutating carelessly"]
+          ];
+          const grid = document.createElement("div"); grid.className = "drawer-grid";
+          items.forEach(([k, v, note]) => {
+            const card = document.createElement("div"); card.className = "drawer-card";
+            const strong = document.createElement("strong"); strong.textContent = k;
+            const val = document.createElement("div"); val.textContent = v; val.style.fontFamily = "monospace"; val.style.margin = "3px 0";
+            const sm = document.createElement("div"); sm.textContent = note; sm.style.color = "var(--text-muted)"; sm.style.fontSize = "0.75rem";
+            card.append(strong, val, sm);
+            grid.append(card);
+          });
+          out.append(grid);
+        });
+      } else if (id === 7) {
+        panel.innerHTML = hdr("Query Simulated MySQL Database") + `
+          <div class="try-grid">
+            <div class="sub-box">
+              <div class="field"><label>Pick User ID to Fetch</label>
+                <select id="t7Id"><option value="1">id = 1</option><option value="42" selected>id = 42</option><option value="99">id = 99 (Missing)</option></select>
+              </div>
+              <div class="field"><label>Driver Comparison</label>
+                <select id="t7Driver"><option value="mysqli">MySQLi (MySQL only)</option><option value="pdo">PDO (Multi-database)</option></select>
+              </div>
+              <button class="ctrl-btn play-btn" id="t7Go">Run 5 DB Steps</button>
+            </div>
+            <div class="sub-box" id="t7Out">Click Run 5 DB Steps to trace connect -> prepare -> execute -> fetch -> close!</div>
+          </div>`;
+        panel.querySelector("#t7Go").addEventListener("click", () => {
+          const uid = panel.querySelector("#t7Id").value;
+          const drv = panel.querySelector("#t7Driver").value;
+          const rows = { "1": { id: 1, name: "Amina", role: "admin" }, "42": { id: 42, name: "Sam", role: "user" } };
+          const found = rows[uid] || null;
+          const out = panel.querySelector("#t7Out");
+          out.innerHTML = "";
+          const pre = document.createElement("pre"); pre.className = "ltr-pre";
+          pre.textContent = `Driver: ${drv.toUpperCase()} (PHP -> MySQL, NOT Apache)\n1. connect()\n2. prepare("SELECT * FROM users WHERE id = ?")\n3. execute(${uid})\n4. fetch() => ${found ? JSON.stringify(found) : "null (0 rows)"}\n5. close()`;
+          out.append(pre);
+        });
+      } else if (id === 8) {
+        panel.innerHTML = hdr("Inspect Cookies & Session Flags") + `
+          <div class="try-grid">
+            <div class="sub-box">
+              <div class="field"><label><input type="checkbox" id="t8Http" checked style="width:auto;"> HttpOnly (Hide from JS)</label></div>
+              <div class="field"><label><input type="checkbox" id="t8Sec" checked style="width:auto;"> Secure (HTTPS only)</label></div>
+              <div class="field"><label>SameSite</label>
+                <select id="t8Same"><option value="Strict">Strict</option><option value="Lax">Lax</option><option value="None">None</option></select>
+              </div>
+              <button class="ctrl-btn play-btn" id="t8Go">session_regenerate_id() &amp; Inspect</button>
+            </div>
+            <div class="sub-box" id="t8Out">Click the button to generate a fresh PHPSESSID and test document.cookie access!</div>
+          </div>`;
+        panel.querySelector("#t8Go").addEventListener("click", () => {
+          const httpOnly = panel.querySelector("#t8Http").checked;
+          const sec = panel.querySelector("#t8Sec").checked;
+          const same = panel.querySelector("#t8Same").value;
+          const sid = Math.random().toString(36).slice(2, 11);
+          const out = panel.querySelector("#t8Out");
+          out.innerHTML = "";
+          const pre = document.createElement("pre"); pre.className = "ltr-pre";
+          pre.textContent = `Set-Cookie: PHPSESSID=${sid}; ${httpOnly ? "HttpOnly; " : ""}${sec ? "Secure; " : ""}SameSite=${same}\n\ndocument.cookie in JS sees:\n${httpOnly ? "(Hidden! HttpOnly blocked JS access ✓)" : "PHPSESSID=" + sid + " (Vulnerable to XSS!)"}`;
+          out.append(pre);
+        });
+      } else if (id === 9) {
+        panel.innerHTML = hdr("Hash & Verify a Password") + `
+          <div class="try-grid">
+            <div class="sub-box">
+              <div class="field"><label>Password to Hash</label><input id="t9Pw" value="secret123" maxlength="30"/></div>
+              <div class="field"><label>Login Test Guess</label><input id="t9Guess" value="secret123" maxlength="30"/></div>
+              <button class="ctrl-btn play-btn" id="t9Go">Run password_hash() &amp; verify()</button>
+            </div>
+            <div class="sub-box" id="t9Out">Notice how a new random salt changes the hash every time you click!</div>
+          </div>`;
+        panel.querySelector("#t9Go").addEventListener("click", () => {
+          const pw = panel.querySelector("#t9Pw").value || "secret";
+          const guess = panel.querySelector("#t9Guess").value || "";
+          const salt = Math.random().toString(36).slice(2, 12);
+          const digest = Array.from(pw + salt).reduce((a, c) => ((a * 31 + c.charCodeAt(0)) >>> 0), 7).toString(36);
+          const hash = `$2y$10$${salt}${digest.padEnd(16, "k")}`;
+          const match = pw === guess;
+          const out = panel.querySelector("#t9Out");
+          out.innerHTML = "";
+          const pre = document.createElement("pre"); pre.className = "ltr-pre";
+          pre.textContent = `Simulated Bcrypt Hash:\n${hash}\n\npassword_verify("${guess}", $hash) => ${match ? "TRUE ✓ (Logged in!)" : "FALSE ✗ (Wrong password)"}`;
+          out.append(pre);
+        });
+      } else if (id === 10) {
+        panel.innerHTML = hdr("Test SQL Injection vs Prepared Statement") + `
+          <div class="try-grid">
+            <div class="sub-box">
+              <div class="field"><label>Query Mode</label>
+                <select id="t10Mode"><option value="vuln">Vulnerable String Concatenation</option><option value="safe">Prepared Statement (bind_param)</option></select>
+              </div>
+              <div class="field"><label>Username Input</label><input id="t10Inp" value="' OR 1=1 --" maxlength="35"/></div>
+              <button class="ctrl-btn play-btn" id="t10Go">Run Query</button>
+            </div>
+            <div class="sub-box" id="t10Out">Test "' OR 1=1 --" in both modes!</div>
+          </div>`;
+        panel.querySelector("#t10Go").addEventListener("click", () => {
+          const mode = panel.querySelector("#t10Mode").value;
+          const inp = panel.querySelector("#t10Inp").value;
+          const out = panel.querySelector("#t10Out");
+          out.innerHTML = "";
+          const pre = document.createElement("pre"); pre.className = "ltr-pre";
+          const box = document.createElement("div");
+          if (mode === "vuln") {
+            pre.textContent = `Executed SQL:\nSELECT * FROM users WHERE user = '${inp}'`;
+            const hacked = inp.toLowerCase().includes("or 1=1") || inp.includes("' OR '");
+            box.className = hacked ? "feedback-box bad" : "feedback-box ok";
+            box.textContent = hacked ? "DOOR OPENED! Input broke out of quotes and made WHERE always true!" : "Normal query ran without quotes escaping.";
+          } else {
+            pre.textContent = `Template: SELECT * FROM users WHERE user = ?\nBound Literal String: "${inp}"`;
+            box.className = "feedback-box ok";
+            box.textContent = "DOOR STAYS CLOSED! Prepared statement treated the entire input as plain literal text!";
+          }
+          out.append(pre, box);
+        });
+      } else if (id === 11) {
+        panel.innerHTML = hdr("Test XSS Input vs Escaping (Simulation Only)") + `
+          <div class="try-grid">
+            <div class="sub-box">
+              <div class="field"><label>Defense Mode</label>
+                <select id="t11Mode"><option value="safe">Escaped (htmlspecialchars / textContent)</option><option value="vuln">Unescaped (Simulated Unsafe)</option></select>
+              </div>
+              <div class="field"><label>User Comment Input</label><input id="t11Inp" maxlength="50"/></div>
+              <button class="ctrl-btn play-btn" id="t11Go">Render Safely</button>
+            </div>
+            <div class="sub-box" id="t11Out">We never execute user input—see what the browser receives!</div>
+          </div>`;
+        panel.querySelector("#t11Inp").value = "<scr" + "ipt>steal_cookie()</scr" + "ipt>";
+        panel.querySelector("#t11Go").addEventListener("click", () => {
+          const mode = panel.querySelector("#t11Mode").value;
+          const inp = panel.querySelector("#t11Inp").value;
+          const out = panel.querySelector("#t11Out");
+          out.innerHTML = "";
+          const pre = document.createElement("pre"); pre.className = "ltr-pre";
+          const box = document.createElement("div");
+          if (mode === "safe") {
+            pre.textContent = `HTML Sent by PHP:\n${escapeText(inp)}\n\nVisible on Page:\n${inp}`;
+            box.className = "feedback-box ok";
+            box.textContent = "Protected! Browser prints harmless text and does NOT execute any script.";
+          } else {
+            pre.textContent = `Unsafe HTML Sent:\n${inp}`;
+            box.className = "feedback-box bad";
+            box.textContent = "Simulated Alert: Without htmlspecialchars() or textContent, the browser would execute that script and steal non-HttpOnly cookies!";
+          }
+          out.append(pre, box);
+        });
+      } else if (id === 12) {
+        panel.innerHTML = hdr("Inspect CSRF Token & SameSite") + `
+          <div class="try-grid">
+            <div class="sub-box">
+              <div class="field"><label>Token Sent in Form</label>
+                <select id="t12Tok">
+                  <option value="missing">No Token (Forged by evil.com)</option>
+                  <option value="wrong">Wrong Token (guessed123)</option>
+                  <option value="valid">Valid Session Token (x82f9a1c...)</option>
+                </select>
+              </div>
+              <div class="field"><label>Cookie SameSite</label>
+                <select id="t12Same"><option value="Strict">SameSite=Strict</option><option value="None">SameSite=None</option></select>
+              </div>
+              <button class="ctrl-btn play-btn" id="t12Go">Submit Transfer ($1,000)</button>
+            </div>
+            <div class="sub-box" id="t12Out">Test submitting a forged vs legitimate bank transfer!</div>
+          </div>`;
+        panel.querySelector("#t12Go").addEventListener("click", () => {
+          const tok = panel.querySelector("#t12Tok").value;
+          const same = panel.querySelector("#t12Same").value;
+          const out = panel.querySelector("#t12Out");
+          out.innerHTML = "";
+          const box = document.createElement("div");
+          if (tok === "valid") {
+            box.className = "feedback-box ok";
+            box.textContent = "200 OK! hash_equals() matched the session CSRF token—legitimate transfer allowed!";
+          } else {
+            box.className = "feedback-box bad";
+            box.textContent = `403 Forbidden! Blocked CSRF! (${tok === "missing" ? "Missing token" : "Invalid token"}${same === "Strict" ? " + SameSite=Strict withheld cookie" : ""})`;
+          }
+          out.append(box);
+        });
+      } else if (id === 13) {
+        panel.innerHTML = hdr("Full-Stack Login Sandbox") + `
+          <div class="try-grid">
+            <div class="sub-box">
+              <div class="field"><label>Username</label><input id="t13User" value="Sam" maxlength="25"/></div>
+              <div class="field"><label>Password</label><input id="t13Pass" type="password" value="mySecret" maxlength="25"/></div>
+              <button class="ctrl-btn play-btn" id="t13Go">Trace Full Secure Login</button>
+            </div>
+            <div class="sub-box" id="t13Out">Click Trace Full Secure Login to walk through all 7 layers!</div>
+          </div>`;
+        panel.querySelector("#t13Go").addEventListener("click", () => {
+          const u = panel.querySelector("#t13User").value.trim() || "Sam";
+          const out = panel.querySelector("#t13Out");
+          out.innerHTML = "";
+          const pre = document.createElement("pre"); pre.className = "ltr-pre";
+          pre.textContent = `1. DNS: bank.dev -> 192.168.1.10\n2. HTTPS: TLS Cert ✓ Encrypted POST /login\n3. Apache: Forwards login.php -> PHP Engine\n4. PHP CSRF: hash_equals() ✓\n5. MySQL: prepare("SELECT * FROM users WHERE user = ?") ✓\n6. Password: password_verify() ✓\n7. Session: session_regenerate_id(true) + HttpOnly; Secure; SameSite=Strict\n8. Response: 200 OK -> <h1>Welcome, ${u}!</h1>`;
+          out.append(pre);
         });
       }
+    }
 
-      if (mode === "quiz") {
-        const question = "You submit a form with sensitive information (like a password), so it should go inside the HTTP request body rather than the URL. Which method is used, and what status code means the server succeeded?";
-        const options = [
-          "GET method, and status code 404",
-          "POST method, and status code 200",
-          "POST method, and status code 500",
-          "GET method, and status code 302"
-        ];
-        const correctIdx = 1;
-        const explanation = "POST places form data inside the HTTP request body instead of exposing it in the URL query string, and 200 OK means the server processed the request successfully!";
-
+    function renderQuizBox(panel, lesson) {
+      if (lesson.finalQuiz) {
+        const answers = new Array(lesson.finalQuiz.length).fill(null);
         panel.innerHTML = `
           <div class="panel-header">
-            <h2>Quiz Time: Lesson 1 Check</h2>
+            <h2>Final Review Quiz &amp; Score</h2>
             <button class="ctrl-btn" id="closePanelBtn">✕ Close</button>
           </div>
-          <p style="font-weight:700; margin-top:0;">${escapeText(question)}</p>
-          <div class="quiz-opts" id="quizOpts"></div>
-          <div id="quizFeedback"></div>
+          <div id="finalQuizList"></div>
+          <div id="finalScoreBox"></div>
         `;
+        const list = panel.querySelector("#finalQuizList");
+        const scoreBox = panel.querySelector("#finalScoreBox");
 
-        const optsEl = panel.querySelector("#quizOpts");
-        const fbEl = panel.querySelector("#quizFeedback");
+        const updateScore = () => {
+          const answered = answers.filter((a) => a !== null).length;
+          const score = answers.reduce((acc, a, i) => acc + (a === lesson.finalQuiz[i].ans ? 1 : 0), 0);
+          scoreBox.innerHTML = "";
+          const box = document.createElement("div");
+          box.className = score === lesson.finalQuiz.length ? "feedback-box ok" : "feedback-box warn";
+          box.textContent = `Score: ${score} / ${lesson.finalQuiz.length} (${answered} answered)${score === lesson.finalQuiz.length ? " — Certificate Unlocked! You mastered How the Web Works!" : ""}`;
+          scoreBox.append(box);
+          if (answered === lesson.finalQuiz.length && score >= 4) markCompleted(13);
+        };
 
-        options.forEach((opt, i) => {
-          const b = document.createElement("button");
-          b.className = "quiz-opt";
-          b.textContent = opt;
-          b.addEventListener("click", () => {
-            optsEl.querySelectorAll(".quiz-opt").forEach((btn, j) => {
-              btn.classList.remove("correct", "wrong");
-              if (j === correctIdx) btn.classList.add("correct");
-              else if (j === i) btn.classList.add("wrong");
+        lesson.finalQuiz.forEach((item, qi) => {
+          const wrap = document.createElement("div");
+          wrap.style.marginBottom = "16px";
+          const p = document.createElement("p"); p.style.fontWeight = "800"; p.textContent = item.q;
+          const opts = document.createElement("div"); opts.className = "quiz-opts";
+          item.opts.forEach((opt, oi) => {
+            const b = document.createElement("button");
+            b.className = "quiz-opt";
+            b.textContent = opt;
+            b.addEventListener("click", () => {
+              answers[qi] = oi;
+              opts.querySelectorAll(".quiz-opt").forEach((btn, j) => {
+                btn.classList.remove("correct", "wrong");
+                if (j === item.ans) btn.classList.add("correct");
+                else if (j === oi) btn.classList.add("wrong");
+              });
+              updateScore();
             });
-
-            fbEl.innerHTML = "";
-            const msg = document.createElement("div");
-            if (i === correctIdx) {
-              msg.className = "feedback-box ok";
-              msg.textContent = `Correct! ${explanation}`;
-              markCompleted(1);
-            } else {
-              msg.className = "feedback-box warn";
-              msg.textContent = `Not quite — ${explanation}`;
-            }
-            fbEl.appendChild(msg);
+            opts.appendChild(b);
           });
-          optsEl.appendChild(b);
+          wrap.append(p, opts);
+          list.appendChild(wrap);
         });
+        updateScore();
+        return;
       }
 
-      panel.querySelector("#closePanelBtn").addEventListener("click", () => {
-        panel.classList.remove("open");
-        state.activePanel = null;
+      const q = lesson.quiz;
+      panel.innerHTML = `
+        <div class="panel-header">
+          <h2>Quiz Time: Lesson ${lesson.id} Check</h2>
+          <button class="ctrl-btn" id="closePanelBtn">✕ Close</button>
+        </div>
+        <p style="font-weight:700; margin-top:0;">${escapeText(q.q)}</p>
+        <div class="quiz-opts" id="quizOpts"></div>
+        <div id="quizFeedback"></div>
+      `;
+      const optsEl = panel.querySelector("#quizOpts");
+      const fbEl = panel.querySelector("#quizFeedback");
+
+      q.opts.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.className = "quiz-opt";
+        b.textContent = opt;
+        b.addEventListener("click", () => {
+          optsEl.querySelectorAll(".quiz-opt").forEach((btn, j) => {
+            btn.classList.remove("correct", "wrong");
+            if (j === q.ans) btn.classList.add("correct");
+            else if (j === i) btn.classList.add("wrong");
+          });
+          fbEl.innerHTML = "";
+          const msg = document.createElement("div");
+          if (i === q.ans) {
+            msg.className = "feedback-box ok";
+            msg.textContent = `Correct! ${q.exp}`;
+            markCompleted(lesson.id);
+          } else {
+            msg.className = "feedback-box warn";
+            msg.textContent = `Not quite — ${q.exp}`;
+          }
+          fbEl.appendChild(msg);
+        });
+        optsEl.appendChild(b);
       });
-      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     // =========================================================
@@ -1657,11 +2898,7 @@ Content-Type: text/html; charset=UTF-8
     });
 
     document.getElementById("sidebarBackdrop").addEventListener("click", closeMobileSidebar);
-
-    document.getElementById("closeEnvBtn").addEventListener("click", () => {
-      document.getElementById("envModal").classList.remove("open");
-    });
-
+    document.getElementById("closeEnvBtn").addEventListener("click", () => document.getElementById("envModal").classList.remove("open"));
     document.getElementById("envModal").addEventListener("click", (e) => {
       if (e.target.id === "envModal") document.getElementById("envModal").classList.remove("open");
     });
